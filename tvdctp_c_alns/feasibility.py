@@ -1,11 +1,13 @@
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
 from typing import Dict, List, Optional, Tuple
 
 from config import TVDConfig
 from dataset_loader import InstanceData
 from state import TVDState
 from alns_profile import get_cache, increment, set_cache
+from evaluation_context import EvaluationContext
 
 
 def sortie_nodes(sortie) -> Tuple[int, List[int], int]:
@@ -644,6 +646,7 @@ def compute_timing(
     state: TVDState, data: InstanceData, config: TVDConfig
 ) -> Dict[str, object]:
     increment("compute_timing_calls")
+    increment("compute_timing_requests")
     signature = state.cache_signature()
     cached = get_cache("timing", state, signature)
     if cached is not None:
@@ -651,6 +654,10 @@ def compute_timing(
         state.timing = cached
         state.metadata["timing"] = cached
         return cached
+
+    increment("compute_timing_actual_executions")
+    increment("physical_route_derivation_executions")
+    increment("carrier_sortie_derivation_executions")
 
     timing = _empty_timing()
 
@@ -1102,11 +1109,25 @@ def compute_waiting_minutes(state: TVDState, data: InstanceData, config: TVDConf
 
 
 def check_solution_feasible(
-    state: TVDState, data: InstanceData, config: TVDConfig
+    state: TVDState,
+    data: InstanceData,
+    config: TVDConfig,
+    evaluation_context: Optional[EvaluationContext] = None,
 ) -> Tuple[bool, List[str]]:
     increment("check_solution_feasible_calls")
-    signature = state.cache_signature()
-    cached = get_cache("feasibility", state, signature)
+    signature = (
+        state.cache_signature()
+        if evaluation_context is None
+        else evaluation_context.validate(state, data, config)
+    )
+    # Context-backed candidate evaluation must execute the complete canonical
+    # checker.  Its only reuse is immutable derived timing, never a cached
+    # feasibility decision from another short-lived candidate object.
+    cached = (
+        get_cache("feasibility", state, signature)
+        if evaluation_context is None
+        else None
+    )
     if cached is not None:
         increment("check_solution_feasible_cache_hits")
         feasible, violations = cached
@@ -1404,7 +1425,12 @@ def check_solution_feasible(
                         }
                     )
 
-    timing = compute_timing(state, data, config)
+    if evaluation_context is None:
+        timing = compute_timing(state, data, config)
+    else:
+        increment("compute_timing_requests")
+        increment("compute_timing_context_hits")
+        timing = evaluation_context.timing
     for customer in data.customers:
         if customer not in data.time_windows:
             violations.append(f"customer {customer} has no time_window.")
@@ -1446,12 +1472,12 @@ def check_solution_feasible(
         violations.append("van starts before the container arrives at selected_transshipment.")
     warehouse_ready_time = timing.get("warehouse_ready_time", {})
     sequences_by_van = timing.get("van_arrival_sequence_by_van", {})
-    if isinstance(warehouse_ready_time, dict) and isinstance(sequences_by_van, dict):
+    if isinstance(warehouse_ready_time, Mapping) and isinstance(sequences_by_van, Mapping):
         for van_id, sequence in sequences_by_van.items():
             if not sequence:
                 continue
             first = sequence[0]
-            if not isinstance(first, dict):
+            if not isinstance(first, Mapping):
                 continue
             warehouse = int(first.get("node", -1))
             ready_time = float(warehouse_ready_time.get(warehouse, 0.0))
@@ -1557,14 +1583,14 @@ def check_solution_feasible(
         carrier = str(carrier)
         dynamic_counts[carrier] = dynamic_counts.get(carrier, 0) + 1
     capacity_events: List[Tuple[float, int, str, int, int]] = []
-    if isinstance(physical_sorties, dict):
+    if isinstance(physical_sorties, Mapping):
         for drone_id, records in physical_sorties.items():
-            if not isinstance(records, list):
+            if not isinstance(records, Sequence) or isinstance(records, (str, bytes)):
                 continue
             previous = None
             current_carrier = str(state.drone_initial_carrier.get(str(drone_id), "unknown"))
             for record_idx, record in enumerate(records):
-                if not isinstance(record, dict):
+                if not isinstance(record, Mapping):
                     continue
                 launch_pos = int(record.get("launch_position", -1))
                 recovery_pos = int(record.get("recovery_position", -1))
@@ -1656,7 +1682,7 @@ def check_solution_feasible(
                     f"drone_id {drone_id} returns to warehouse {return_count} times."
                 )
             for record in records:
-                if isinstance(record, dict):
+                if isinstance(record, Mapping):
                     recovery_node = int(record.get("recovery_node", -1))
                     if _is_warehouse_node(state, recovery_node):
                         continue
@@ -1692,7 +1718,10 @@ def check_solution_feasible(
             violations.append(f"high-floor customer {customer} must be served by drone.")
 
     state.metadata["position_hint_fallbacks"] = list(position_hint_fallbacks)
-    timing["position_hint_fallbacks"] = list(position_hint_fallbacks)
+    state.timing["position_hint_fallbacks"] = list(position_hint_fallbacks)
+    if evaluation_context is None:
+        timing["position_hint_fallbacks"] = list(position_hint_fallbacks)
     feasible = len(violations) == 0
-    set_cache("feasibility", state, signature, (feasible, list(violations)))
+    if evaluation_context is None:
+        set_cache("feasibility", state, signature, (feasible, list(violations)))
     return feasible, violations

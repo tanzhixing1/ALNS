@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Dict, Tuple
+from typing import Dict, Mapping, Optional, Tuple
 
 from config import TVDConfig
 from dataset_loader import InstanceData
@@ -12,6 +12,7 @@ from feasibility import (
 )
 from state import TVDState
 from alns_profile import get_cache, increment, set_cache
+from evaluation_context import EvaluationContext
 
 
 def _route_distance(route: list[int], matrix) -> float:
@@ -32,7 +33,10 @@ def _tractor_route_distance(state: TVDState, data: InstanceData) -> float:
     return float(distance)
 
 
-def _vehicle_usage_counts(state: TVDState) -> Dict[str, int]:
+def _vehicle_usage_counts(
+    state: TVDState,
+    timing: Optional[Mapping[str, object]] = None,
+) -> Dict[str, int]:
     tractor_routes = getattr(state, "tractor_routes", {})
     used_trucks = (
         sum(1 for route in tractor_routes.values() if route)
@@ -61,7 +65,8 @@ def _vehicle_usage_counts(state: TVDState) -> Dict[str, int]:
             for sortie in state.drone_sorties
         )
     )
-    physical_routes = state.timing.get("drone_physical_routes", {})
+    active_timing = state.timing if timing is None else timing
+    physical_routes = active_timing.get("drone_physical_routes", {})
     used_drone_ids = {
         str(sortie["drone_id"])
         for sortie in state.drone_sorties
@@ -83,13 +88,28 @@ def _vehicle_usage_counts(state: TVDState) -> Dict[str, int]:
 
 
 def objective(
-    state: TVDState, data: InstanceData, config: TVDConfig
+    state: TVDState,
+    data: InstanceData,
+    config: TVDConfig,
+    evaluation_context: Optional[EvaluationContext] = None,
+    use_result_cache: bool = True,
 ) -> Tuple[float, Dict[str, object]]:
     """Objective with vehicle transport/fixed costs, reported waiting, and penalties."""
 
     increment("objective_calls")
-    signature = state.cache_signature()
-    cached = get_cache("objective", state, signature)
+    signature = (
+        state.cache_signature()
+        if evaluation_context is None
+        else evaluation_context.validate(state, data, config)
+    )
+    # A candidate-scoped Context is deliberately non-persistent.  Do not let
+    # the legacy process cache (keyed by object id + signature) turn it into a
+    # cross-candidate result cache or skip the canonical checker business call.
+    cached = (
+        get_cache("objective", state, signature)
+        if evaluation_context is None and use_result_cache
+        else None
+    )
     if cached is not None:
         increment("objective_cache_hits")
         total, breakdown = cached
@@ -99,8 +119,15 @@ def objective(
         state.metadata["feasible"] = bool(breakdown.get("feasible", False))
         return float(total), dict(breakdown)
 
-    waiting_minutes = compute_waiting_minutes(state, data, config)
-    usage = _vehicle_usage_counts(state)
+    if evaluation_context is None:
+        waiting_minutes = compute_waiting_minutes(state, data, config)
+        timing: Mapping[str, object] = state.timing
+    else:
+        timing = evaluation_context.timing
+        waiting_minutes = float(timing.get("van_waiting_time", 0.0)) + float(
+            timing.get("drone_waiting_time", 0.0)
+        )
+    usage = _vehicle_usage_counts(state, timing)
 
     truck_distance = _tractor_route_distance(state, data)
     truck_transport_cost = truck_distance * config.cost.tractor_cost_per_km
@@ -134,9 +161,12 @@ def objective(
     drone_cost = drone_transport_cost + drone_fixed_cost
 
     waiting_cost = waiting_minutes / 60.0 * config.cost.time_penalty_per_hour
-    timing = state.timing
-
-    feasible, violations = check_solution_feasible(state, data, config)
+    feasible, violations = check_solution_feasible(
+        state,
+        data,
+        config,
+        evaluation_context=evaluation_context,
+    )
     penalty_cost = 0.0 if feasible else config.cost.infeasible_penalty * len(violations)
 
     total = (
@@ -180,5 +210,6 @@ def objective(
     state.metadata["cost_breakdown"] = breakdown
     state.metadata["feasibility_violations"] = violations
     state.metadata["feasible"] = feasible
-    set_cache("objective", state, signature, (float(total), dict(breakdown)))
+    if evaluation_context is None and use_result_cache:
+        set_cache("objective", state, signature, (float(total), dict(breakdown)))
     return float(total), breakdown

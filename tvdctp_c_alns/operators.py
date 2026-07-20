@@ -31,6 +31,7 @@ from feasibility import (
     sortie_nodes,
 )
 from objective import objective
+from evaluation_context import evaluate_candidate_objective
 from ordinary_cascade_adapter import (
     ADAPTED_DEPENDENCY_ORDER_SEMANTICS,
     ORDINARY_CASCADE_ADAPTER_VERSION,
@@ -3074,13 +3075,15 @@ def _score_regret_moves_with_exact_objective_delta(
     config: TVDConfig,
 ) -> List[InsertionMove]:
     """Score Regret candidates by exact full-objective delta on State copies."""
-    base_cost, _ = objective(state.copy(), data, config)
+    # The base State is another short-lived scoring object.  Never allow the
+    # legacy id(state)+signature process cache to skip its formal checker call.
+    base_cost, _ = objective(state.copy(), data, config, use_result_cache=False)
     scored: List[InsertionMove] = []
     for move in moves:
         candidate = state.copy()
         candidate_move = _copy_move(move)
         _apply_move(candidate, customer, candidate_move)
-        candidate_cost, _ = objective(candidate, data, config)
+        candidate_cost, _ = evaluate_candidate_objective(candidate, data, config)
         scored.append(_copy_move(move, cost=float(candidate_cost - base_cost)))
     return scored
 

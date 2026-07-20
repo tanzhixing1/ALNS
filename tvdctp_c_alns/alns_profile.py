@@ -31,6 +31,16 @@ def reset_profile() -> None:
             "state_deepcopy_calls": 0,
             "state_signature_calls": 0,
             "state_signature_time_total": 0.0,
+            "compute_timing_requests": 0,
+            "compute_timing_actual_executions": 0,
+            "compute_timing_context_hits": 0,
+            "physical_route_derivation_executions": 0,
+            "carrier_sortie_derivation_executions": 0,
+            "evaluation_contexts_built": 0,
+            "evaluation_context_validations": 0,
+            "evaluation_context_active": 0,
+            "evaluation_context_peak_active": 0,
+            "evaluation_contexts_closed": 0,
             "local_feasibility_cache": {
                 "enabled": False,
                 "dedup_enabled": True,
@@ -105,6 +115,23 @@ def add_value(name: str, amount: float) -> None:
     if not _PROFILE:
         reset_profile()
     _PROFILE[name] = float(_PROFILE.get(name, 0.0)) + float(amount)
+
+
+def enter_evaluation_context() -> None:
+    increment("evaluation_context_active")
+    active = int(_PROFILE.get("evaluation_context_active", 0))
+    _PROFILE["evaluation_context_peak_active"] = max(
+        int(_PROFILE.get("evaluation_context_peak_active", 0)), active
+    )
+
+
+def exit_evaluation_context() -> None:
+    if not _PROFILE:
+        reset_profile()
+    _PROFILE["evaluation_context_active"] = max(
+        0, int(_PROFILE.get("evaluation_context_active", 0)) - 1
+    )
+    increment("evaluation_contexts_closed")
 
 
 def get_cache(namespace: str, state: Any, signature: object) -> Optional[Any]:
