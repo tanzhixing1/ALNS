@@ -6,6 +6,7 @@ from types import MappingProxyType
 from typing import Any, Mapping, Tuple
 
 from alns_profile import (
+    discard_state_cache,
     enter_evaluation_context,
     exit_evaluation_context,
     increment,
@@ -111,6 +112,7 @@ class CandidateEvaluationSession:
                 evaluation_context=self.context,
             )
         finally:
+            discard_state_cache(self._state, self.context.business_signature)
             self._closed = True
             exit_evaluation_context()
             self._state = None

@@ -147,6 +147,14 @@ def set_cache(namespace: str, state: Any, signature: object, value: Any) -> None
     cache[(id(state), signature)] = value
 
 
+def discard_state_cache(state: Any, signature: object) -> None:
+    """Release process-cache entries owned by one short-lived candidate."""
+
+    key = (id(state), signature)
+    for cache in _CACHE.values():
+        cache.pop(key, None)
+
+
 def _local_cache_stats() -> Dict[str, Any]:
     if not _PROFILE:
         reset_profile()
@@ -183,8 +191,6 @@ def record_local_drone_candidate(key: tuple[object, ...]) -> bool:
     stats["raw_drone_candidate_count"] = int(
         stats.get("raw_drone_candidate_count", 0)
     ) + 1
-    _LOCAL_FEASIBILITY_KEY_COUNTS[key] += 1
-
     seen = (
         _LOCAL_CANDIDATE_DEDUP_SCOPE_STACK[-1]
         if _LOCAL_CANDIDATE_DEDUP_SCOPE_STACK
@@ -192,6 +198,11 @@ def record_local_drone_candidate(key: tuple[object, ...]) -> bool:
     )
     if seen is not None:
         if key in seen:
+            # Retain only keys that are actually duplicated.  Keeping every
+            # unique candidate key until interpreter shutdown retained close
+            # to one million large tuples in the real 20-customer benchmark.
+            previous = int(_LOCAL_FEASIBILITY_KEY_COUNTS.get(key, 0))
+            _LOCAL_FEASIBILITY_KEY_COUNTS[key] = max(2, previous + 1)
             stats["duplicate_candidates_skipped"] = int(
                 stats.get("duplicate_candidates_skipped", 0)
             ) + 1

@@ -7,6 +7,7 @@ from dataclasses import FrozenInstanceError
 import pytest
 
 import operators
+import alns_profile
 from config import build_config
 from dataset_loader import generate_toy_data
 from evaluation_context import (
@@ -209,3 +210,25 @@ def test_context_is_not_persisted_and_does_not_keep_candidate_alive() -> None:
     gc.collect()
     assert state_ref() is None
     assert context_ref() is None
+
+
+def test_completed_candidate_session_releases_process_cache_entries() -> None:
+    config, data, state = _fixture()
+    session = CandidateEvaluationSession(state, data, config)
+    cache_key = (id(state), session.context.business_signature)
+
+    assert cache_key in alns_profile._CACHE.get("timing", {})
+    session.evaluate()
+
+    assert all(cache_key not in cache for cache in alns_profile._CACHE.values())
+
+
+def test_unique_candidate_keys_are_not_retained_after_scope() -> None:
+    alns_profile.reset_profile()
+    alns_profile.begin_local_feasibility_scope()
+    try:
+        assert alns_profile.record_local_drone_candidate(("unique", 1)) is True
+    finally:
+        alns_profile.end_local_feasibility_scope()
+
+    assert alns_profile._LOCAL_FEASIBILITY_KEY_COUNTS == {}
