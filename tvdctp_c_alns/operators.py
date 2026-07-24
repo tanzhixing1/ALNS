@@ -3074,13 +3074,16 @@ def _score_regret_moves_with_exact_objective_delta(
     data: InstanceData,
     config: TVDConfig,
 ) -> List[InsertionMove]:
-    """Score Regret candidates by exact full-objective delta on State copies."""
+    """Score every Regret candidate by the unchanged exact full objective."""
     # The base State is another short-lived scoring object.  Never allow the
     # legacy id(state)+signature process cache to skip its formal checker call.
-    base_cost, _ = objective(state.copy(), data, config, use_result_cache=False)
+    base_state = state.copy_for_regret_candidate()
+    base_cost, _ = objective(base_state, data, config, use_result_cache=False)
     scored: List[InsertionMove] = []
     for move in moves:
-        candidate = state.copy()
+        candidate = state.copy_for_regret_candidate(
+            mutable_van_id=move.van_id if move.mode == "van" else None
+        )
         candidate_move = _copy_move(move)
         _apply_move(candidate, customer, candidate_move)
         candidate_cost, _ = evaluate_candidate_objective(candidate, data, config)

@@ -326,6 +326,50 @@ class TVDState:
             timing=copy.deepcopy(self.timing),
         )
 
+    def copy_for_regret_candidate(
+        self, *, mutable_van_id: Optional[str] = None
+    ) -> "TVDState":
+        """Materialize an exact short-lived Regret scoring candidate.
+
+        Regret candidate evaluation mutates only one van route (for a van
+        insertion), the sortie list/timing fields, service assignment,
+        unassigned customers, and derived metadata/timing.  Stage-1 routes,
+        assignments, and resource maps are read-only throughout canonical
+        timing/objective/checker evaluation and can therefore be shared.
+        """
+
+        increment("state_regret_selective_copy_calls")
+        increment("state_regret_selective_deepcopy_calls")
+        van_routes = self.van_routes
+        if mutable_van_id is not None:
+            van_routes = self.van_routes.copy()
+            if mutable_van_id in van_routes:
+                van_routes[mutable_van_id] = van_routes[mutable_van_id].copy()
+        return TVDState(
+            port_node=self.port_node,
+            truck_depot_node=self.truck_depot_node,
+            transshipment_nodes=self.transshipment_nodes,
+            selected_transshipment=self.selected_transshipment,
+            container_origin=self.container_origin,
+            truck_route=self.truck_route,
+            van_route=self.van_route,
+            tractor_routes=self.tractor_routes,
+            tractor_home=self.tractor_home,
+            trailer_home=self.trailer_home,
+            container_routes=self.container_routes,
+            van_routes=van_routes,
+            van_home=self.van_home,
+            drone_initial_carrier=self.drone_initial_carrier,
+            drone_home_warehouse=self.drone_home_warehouse,
+            drone_sorties=copy.deepcopy(self.drone_sorties),
+            order_assignment=self.order_assignment,
+            container_assignment=self.container_assignment,
+            service_mode=self.service_mode.copy(),
+            unassigned=self.unassigned.copy(),
+            metadata=self.metadata.copy(),
+            timing=default_timing(),
+        )
+
     def objective(self, data=None, config=None):
         from objective import objective
 

@@ -29,6 +29,8 @@ def reset_profile() -> None:
             "cache_misses": 0,
             "state_copy_calls": 0,
             "state_deepcopy_calls": 0,
+            "state_regret_selective_copy_calls": 0,
+            "state_regret_selective_deepcopy_calls": 0,
             "state_signature_calls": 0,
             "state_signature_time_total": 0.0,
             "compute_timing_requests": 0,
