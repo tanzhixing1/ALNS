@@ -407,6 +407,24 @@ To explicitly enable the approved engineering extension catalog:
 python tvdctp_c_alns/main.py --operator-mode extended_mode --iterations 100
 ```
 
+Full True Regret-2 remains the default in both operator catalogs. The
+calibrated Fast Regret-2 shortlist is an approximate, explicit extended-mode
+option:
+
+```bash
+python tvdctp_c_alns/main.py \
+  --operator-mode extended_mode \
+  --regret-candidate-mode topk \
+  --regret-top-k 100 \
+  --iterations 100
+```
+
+Fast Regret still generates and hard-prefilters the complete candidate
+descriptor population for each customer. It ranks surviving descriptors by
+the existing local insertion cost with the stable move-identity tie-break,
+then exact-evaluates at most 100 per customer. `paper_mode` rejects this option
+and always uses the unchanged Full True Regret-2 neighborhood.
+
 The project venv command is:
 
 ```bash

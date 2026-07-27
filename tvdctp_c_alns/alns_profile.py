@@ -43,6 +43,9 @@ def reset_profile() -> None:
             "evaluation_context_active": 0,
             "evaluation_context_peak_active": 0,
             "evaluation_contexts_closed": 0,
+            "regret_surviving_candidates": 0,
+            "regret_shortlisted_candidates": 0,
+            "regret_topk_dropped_candidates": 0,
             "local_feasibility_cache": {
                 "enabled": False,
                 "dedup_enabled": True,

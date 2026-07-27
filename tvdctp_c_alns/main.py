@@ -4,7 +4,7 @@ import argparse
 from pathlib import Path
 
 from alns_solver import run_c_alns
-from config import build_config
+from config import RegretCandidateMode, build_config
 from dataset_loader import generate_toy_data
 from evaluation import evaluate_and_save
 from objective import objective
@@ -35,6 +35,19 @@ def parse_args() -> argparse.Namespace:
         choices=(OperatorMode.PAPER.value, OperatorMode.EXTENDED.value),
         default=OperatorMode.PAPER.value,
     )
+    parser.add_argument(
+        "--regret-candidate-mode",
+        choices=(
+            RegretCandidateMode.FULL.value,
+            RegretCandidateMode.TOPK.value,
+        ),
+        default=RegretCandidateMode.FULL.value,
+        help=(
+            "Use Full True Regret-2 by default. The approximate top-k mode "
+            "requires explicit --operator-mode extended_mode."
+        ),
+    )
+    parser.add_argument("--regret-top-k", type=int, default=100)
     return parser.parse_args()
 
 
@@ -54,6 +67,8 @@ def main() -> None:
         max_no_improve=args.max_no_improve,
         early_stop_enabled=args.early_stop,
         operator_mode=args.operator_mode,
+        regret_candidate_mode=args.regret_candidate_mode,
+        regret_top_k=args.regret_top_k,
     )
     if not Path(config.output_dir).is_absolute():
         config.output_dir = str(Path(__file__).resolve().parent / config.output_dir)

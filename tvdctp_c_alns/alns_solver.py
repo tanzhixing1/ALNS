@@ -7,7 +7,7 @@ from typing import Dict, List
 
 import numpy as np
 
-from config import TVDConfig
+from config import TVDConfig, validate_regret_candidate_config
 from dataset_loader import InstanceData
 from feasibility import check_solution_feasible
 from initial_solution import initial_solution
@@ -94,6 +94,19 @@ def run_c_alns(data: InstanceData, config: TVDConfig) -> ALNSResult:
     phase_start = time.perf_counter()
     resolved_mode = resolve_operator_mode(
         getattr(config.alns, "operator_mode", OperatorMode.PAPER)
+    )
+    (
+        resolved_mode,
+        config.alns.regret_candidate_mode,
+        config.alns.regret_top_k,
+    ) = validate_regret_candidate_config(
+        operator_mode=resolved_mode,
+        regret_candidate_mode=getattr(
+            config.alns,
+            "regret_candidate_mode",
+            "full",
+        ),
+        regret_top_k=getattr(config.alns, "regret_top_k", 100),
     )
     phase_timings["t_operator_mode_resolution"] = time.perf_counter() - phase_start
     phase_start = time.perf_counter()

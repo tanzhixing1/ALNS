@@ -1,9 +1,61 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from enum import Enum
 from typing import Dict, List, Optional
 
-from operator_modes import OperatorMode, resolve_operator_mode
+from operator_modes import ConfigurationError, OperatorMode, resolve_operator_mode
+
+
+class RegretCandidateMode(str, Enum):
+    """Candidate-evaluation scope for the Regret-2 repair operator."""
+
+    FULL = "full"
+    TOPK = "topk"
+
+
+def resolve_regret_candidate_mode(value: object) -> RegretCandidateMode:
+    if isinstance(value, RegretCandidateMode):
+        return value
+    if isinstance(value, str):
+        try:
+            return RegretCandidateMode(value)
+        except ValueError as exc:
+            raise ConfigurationError(
+                "regret_candidate_mode must be exactly 'full' or 'topk'; "
+                f"received {value!r}"
+            ) from exc
+    raise ConfigurationError(
+        "regret_candidate_mode must be exactly 'full' or 'topk'; "
+        f"received {value!r}"
+    )
+
+
+def validate_regret_candidate_config(
+    *,
+    operator_mode: OperatorMode | str,
+    regret_candidate_mode: RegretCandidateMode | str,
+    regret_top_k: int,
+) -> tuple[OperatorMode, RegretCandidateMode, int]:
+    resolved_operator_mode = resolve_operator_mode(operator_mode)
+    resolved_candidate_mode = resolve_regret_candidate_mode(
+        regret_candidate_mode
+    )
+    top_k = int(regret_top_k)
+    if top_k < 2:
+        raise ConfigurationError(
+            "regret_top_k must be at least 2 so Regret-2 can retain first "
+            f"and second candidates; received {regret_top_k!r}"
+        )
+    if (
+        resolved_operator_mode is OperatorMode.PAPER
+        and resolved_candidate_mode is not RegretCandidateMode.FULL
+    ):
+        raise ConfigurationError(
+            "paper_mode requires Full True Regret-2; top-k Fast Regret is "
+            "available only with explicit extended_mode"
+        )
+    return resolved_operator_mode, resolved_candidate_mode, top_k
 
 
 @dataclass
@@ -65,6 +117,8 @@ class ALNSConfig:
     enable_shadow_prefilter: bool = False
     collect_full_candidate_diagnostics: bool = False
     operator_mode: OperatorMode = OperatorMode.PAPER
+    regret_candidate_mode: RegretCandidateMode = RegretCandidateMode.FULL
+    regret_top_k: int = 100
 
 
 @dataclass
@@ -216,6 +270,8 @@ def build_config(
     enable_local_feasibility_cache: bool = False,
     collect_full_candidate_diagnostics: bool = False,
     operator_mode: OperatorMode | str = OperatorMode.PAPER,
+    regret_candidate_mode: RegretCandidateMode | str = RegretCandidateMode.FULL,
+    regret_top_k: int = 100,
 ) -> TVDConfig:
     config = TVDConfig()
     config.data.num_customers = num_customers
@@ -232,7 +288,15 @@ def build_config(
     config.alns.collect_full_candidate_diagnostics = bool(
         collect_full_candidate_diagnostics
     )
-    config.alns.operator_mode = resolve_operator_mode(operator_mode)
+    (
+        config.alns.operator_mode,
+        config.alns.regret_candidate_mode,
+        config.alns.regret_top_k,
+    ) = validate_regret_candidate_config(
+        operator_mode=operator_mode,
+        regret_candidate_mode=regret_candidate_mode,
+        regret_top_k=regret_top_k,
+    )
     config.fleet.drone_enabled = drone_enabled
     config.fleet.drones_per_van = int(drones_per_van)
     config.fleet.max_drones_carried_per_van = int(max_drones_carried_per_van)

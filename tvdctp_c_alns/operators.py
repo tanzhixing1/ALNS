@@ -21,7 +21,11 @@ from alns_profile import (
     record_repair_rejection,
     set_local_feasibility_cache,
 )
-from config import TVDConfig
+from config import (
+    RegretCandidateMode,
+    TVDConfig,
+    resolve_regret_candidate_mode,
+)
 from dataset_loader import InstanceData
 from feasibility import (
     check_solution_feasible,
@@ -3091,6 +3095,53 @@ def _score_regret_moves_with_exact_objective_delta(
     return scored
 
 
+def _regret_local_cost_order_key(
+    customer: int,
+    move: InsertionMove,
+    state: TVDState,
+) -> Tuple[object, ...]:
+    """Stable Stage-2G.3Q Local Cost ranking for Fast Regret shortlists."""
+
+    mode_order = 0 if move.mode == "van" else 1
+    return (
+        float(move.cost),
+        mode_order,
+        _regret_move_identity(customer, move, state),
+    )
+
+
+def _shortlist_regret_moves(
+    customer: int,
+    moves: List[InsertionMove],
+    state: TVDState,
+    config: TVDConfig,
+) -> List[InsertionMove]:
+    """Return the explicit per-customer Fast Regret shortlist.
+
+    Full mode deliberately returns the unchanged candidate list. Top-k remains
+    an approximate Regret-2 neighborhood and is valid only after the strict
+    configuration boundary has admitted explicit extended mode.
+    """
+
+    candidate_mode = resolve_regret_candidate_mode(
+        getattr(config.alns, "regret_candidate_mode", RegretCandidateMode.FULL)
+    )
+    if candidate_mode is RegretCandidateMode.FULL:
+        return moves
+
+    top_k = int(getattr(config.alns, "regret_top_k", 100))
+    if len(moves) <= top_k:
+        return moves
+    return sorted(
+        moves,
+        key=lambda move: _regret_local_cost_order_key(
+            customer,
+            move,
+            state,
+        ),
+    )[:top_k]
+
+
 def _regret_move_order_key(
     customer: int,
     move: InsertionMove,
@@ -3113,20 +3164,37 @@ def _enumerate_regret_moves(
     drone_moves = _enumerate_feasible_drone_moves(customer, state, data, config)
     raw_moves = van_moves + drone_moves
     unique_moves = _deduplicate_regret_moves(customer, raw_moves, state)
-    scored_moves = _score_regret_moves_with_exact_objective_delta(
+    shortlisted_moves = _shortlist_regret_moves(
         customer,
         unique_moves,
+        state,
+        config,
+    )
+    increment("regret_surviving_candidates", len(unique_moves))
+    increment("regret_shortlisted_candidates", len(shortlisted_moves))
+    increment(
+        "regret_topk_dropped_candidates",
+        len(unique_moves) - len(shortlisted_moves),
+    )
+    scored_moves = _score_regret_moves_with_exact_objective_delta(
+        customer,
+        shortlisted_moves,
         state,
         data,
         config,
     )
-    return scored_moves, {
+    stats = {
         "raw_candidate_count": len(raw_moves),
         "unique_candidate_count": len(unique_moves),
         "van_candidate_count": len(van_moves),
         "drone_candidate_count": len(drone_moves),
         "enumeration_seconds": time.perf_counter() - started,
     }
+    if resolve_regret_candidate_mode(config.alns.regret_candidate_mode) is (
+        RegretCandidateMode.TOPK
+    ):
+        stats["shortlist_candidate_count"] = len(shortlisted_moves)
+    return scored_moves, stats
 
 
 def _evaluate_regret_customer(
@@ -3204,7 +3272,7 @@ def _regret_trace_event(
 ) -> Dict[str, object]:
     best_move = evaluation.best_move if evaluation is not None else None
     second_move = evaluation.second_move if evaluation is not None else None
-    return {
+    event = {
         "repair": "regret_repair",
         "round": int(round_index),
         "state_revision": int(round_index),
@@ -3240,6 +3308,11 @@ def _regret_trace_event(
         "ranking_seconds": float(stats.get("ranking_seconds", 0.0)),
         "repair_elapsed_seconds": float(repair_elapsed_seconds),
     }
+    if "shortlist_candidate_count" in stats:
+        event["shortlist_candidate_count"] = int(
+            stats["shortlist_candidate_count"]
+        )
+    return event
 
 
 @removal_context_boundary
