@@ -1,0 +1,30 @@
+{
+  "description": "Small explicit-unit demonstration, distinct from original research instances",
+  "units": {"distance": "km", "speed": "km/min", "max_distance": "km"},
+  "coordinate_system": "cartesian",
+  "depot_id": [0], "trailer_depot_id": [1], "ports_id": [2], "hub_id": [3],
+  "customers_id": [4, 5, 6, 7, 8, 9],
+  "nodes": {"0": [0, 0], "1": [0.1, 0], "2": [0.2, 0], "3": [0.3, 0],
+            "4": [0.7, 0.2], "5": [0.9, 0.1], "6": [1, 0.3], "7": [0.8, -0.2],
+            "8": [0.5, 0.4], "9": [0.4, -0.3]},
+  "parameters": {
+    "Tractor": {"unit_transportation_cost": 1.9, "fixed fee": 16, "speed": 0.5, "maximum_driving_distance": 100},
+    "Trailer": {"fixed fee": 2},
+    "Truck": {"unit_transportation_cost": 0.8, "fixed fee": 10, "speed": 0.6666666667, "load_capacity": 50, "maximum_driving_distance": 100},
+    "Drone": {"unit_transportation_cost": 0.05, "fixed fee": 3, "speed": 1.3333333333, "load_capacity": 20, "maximum_driving_distance": 20, "battery_capacity": 13.8}
+  },
+  "max_drones_per_truck": 3,
+  "containers": {"CT_1": {"origin": 2, "assigned_hub": 3, "orders": ["D_1", "D_2", "D_3", "D_4"], "service_time": 1, "weight": 21}},
+  "orders": {
+    "delivery": {
+      "D_1": {"destination": 4, "weight": 5, "time_window": [0, 100], "service_time": 1, "floor": 0},
+      "D_2": {"destination": 5, "weight": 7, "time_window": [0, 100], "service_time": 1, "floor": 0},
+      "D_3": {"destination": 6, "weight": 5, "time_window": [0, 100], "service_time": 1, "floor": 1},
+      "D_4": {"destination": 8, "weight": 4, "time_window": [0, 100], "service_time": 1, "floor": 1}
+    },
+    "pickup": {
+      "P_1": {"origin": 7, "weight": 5, "time_window": [0, 100], "service_time": 1, "floor": 0},
+      "P_2": {"origin": 9, "weight": 3, "time_window": [0, 100], "service_time": 1, "floor": 0}
+    }
+  }
+}

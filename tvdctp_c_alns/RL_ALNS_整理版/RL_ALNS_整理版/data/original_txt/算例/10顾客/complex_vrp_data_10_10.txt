@@ -1,0 +1,44 @@
+
+[PARAMETERS]
+num_ports 1
+num_hubs 2
+num_depots 1
+num_customers 10
+num_containers 2
+capacity_container 300
+alpha 0.1
+rou 0.185
+[Tractor]
+2 0.79 10 40 100000
+
+[Trailer]
+2 20 100000
+
+[Vehicle]
+4 0.79 10 40 500 100000
+
+[Drone]
+8 0.07 5 80 50 100000 13.8
+
+[INFRASTRUCTURE]
+# Type NO ID X Y Containers(optional)
+TRACTOR_DEPOT 0 TD_1 14 15
+TRAILER_DEPOT  1 TRD_1 13 11
+PORT  2 P_1 11 15 CT_2
+HUB  3 H_1 22 14 CT_1
+HUB  4 H_2 48 38 
+
+CUS 5 C_1 142 115 15 8 1 101 0
+CUS 6 C_2 132 147 3 3 4 119 0
+CUS 7 C_3 111 103 20 2 4 107 0
+CUS 8 C_4 117 116 16 4 1 114 0
+CUS 9 C_5 115 148 8 9 4 108 0
+CUS 10 C_6 147 131 12 5 0 113 0
+CUS 11 C_7 143 104 10 6 2 112 0
+CUS 12 C_8 106 150 19 15 2 111 1
+CUS 13 C_9 147 108 10 2 3 103 0
+CUS 14 C_10 132 146 19 14 1 103 1
+
+CT_1 40 H_1 hub 3 22 14 C_3,C_10,C_1,C_6,C_5 5
+CT_2 40 P_1 port 2 11 15 C_8,C_9,C_2,C_4,C_7 5
+

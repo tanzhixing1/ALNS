@@ -1,0 +1,966 @@
+{
+  "depot_id": [
+    100,
+    101
+  ],
+  "trailer_depot_id": [
+    300,
+    301
+  ],
+  "ports_id": [
+    500,
+    501
+  ],
+  "hub_id": [
+    700,
+    701,
+    702
+  ],
+  "customers_id": [
+    900,
+    901,
+    902,
+    903,
+    904,
+    905,
+    906,
+    907,
+    908,
+    909,
+    910,
+    911,
+    912,
+    913,
+    914,
+    915,
+    916,
+    917,
+    918,
+    919,
+    920,
+    921,
+    922,
+    923,
+    924,
+    925,
+    926,
+    927,
+    928,
+    929,
+    930,
+    931,
+    932,
+    933,
+    934,
+    935,
+    936,
+    937,
+    938,
+    939,
+    940,
+    941,
+    942,
+    943,
+    944,
+    945,
+    946,
+    947,
+    948,
+    949
+  ],
+  "nodes": {
+    "100": [
+      7,
+      18
+    ],
+    "101": [
+      17,
+      4
+    ],
+    "300": [
+      11,
+      19
+    ],
+    "301": [
+      15,
+      20
+    ],
+    "500": [
+      37,
+      4
+    ],
+    "501": [
+      38,
+      0
+    ],
+    "700": [
+      40,
+      26
+    ],
+    "701": [
+      45,
+      24
+    ],
+    "702": [
+      22,
+      40
+    ],
+    "900": [
+      249,
+      287
+    ],
+    "901": [
+      250,
+      240
+    ],
+    "902": [
+      230,
+      261
+    ],
+    "903": [
+      290,
+      199
+    ],
+    "904": [
+      209,
+      261
+    ],
+    "905": [
+      199,
+      291
+    ],
+    "906": [
+      298,
+      246
+    ],
+    "907": [
+      229,
+      274
+    ],
+    "908": [
+      181,
+      265
+    ],
+    "909": [
+      279,
+      188
+    ],
+    "910": [
+      200,
+      277
+    ],
+    "911": [
+      255,
+      185
+    ],
+    "912": [
+      218,
+      279
+    ],
+    "913": [
+      183,
+      285
+    ],
+    "914": [
+      290,
+      214
+    ],
+    "915": [
+      240,
+      256
+    ],
+    "916": [
+      272,
+      297
+    ],
+    "917": [
+      292,
+      229
+    ],
+    "918": [
+      271,
+      280
+    ],
+    "919": [
+      297,
+      234
+    ],
+    "920": [
+      230,
+      273
+    ],
+    "921": [
+      282,
+      253
+    ],
+    "922": [
+      236,
+      299
+    ],
+    "923": [
+      197,
+      292
+    ],
+    "924": [
+      226,
+      192
+    ],
+    "925": [
+      184,
+      197
+    ],
+    "926": [
+      243,
+      207
+    ],
+    "927": [
+      213,
+      266
+    ],
+    "928": [
+      235,
+      279
+    ],
+    "929": [
+      260,
+      289
+    ],
+    "930": [
+      218,
+      233
+    ],
+    "931": [
+      244,
+      286
+    ],
+    "932": [
+      229,
+      253
+    ],
+    "933": [
+      224,
+      248
+    ],
+    "934": [
+      254,
+      232
+    ],
+    "935": [
+      254,
+      209
+    ],
+    "936": [
+      295,
+      223
+    ],
+    "937": [
+      267,
+      297
+    ],
+    "938": [
+      298,
+      183
+    ],
+    "939": [
+      289,
+      215
+    ],
+    "940": [
+      257,
+      265
+    ],
+    "941": [
+      269,
+      200
+    ],
+    "942": [
+      269,
+      290
+    ],
+    "943": [
+      221,
+      249
+    ],
+    "944": [
+      295,
+      253
+    ],
+    "945": [
+      252,
+      193
+    ],
+    "946": [
+      271,
+      263
+    ],
+    "947": [
+      207,
+      261
+    ],
+    "948": [
+      286,
+      253
+    ],
+    "949": [
+      214,
+      216
+    ]
+  },
+  "parameters": {
+    "Tractor": {
+      "unit_transportation_cost": 0.79,
+      "fixed fee": 10,
+      "speed": 40,
+      "maximum_driving_distance": 100000
+    },
+    "Trailer": {
+      "fixed fee": 20,
+      "maximum_driving_distance": 100000
+    },
+    "Truck": {
+      "unit_transportation_cost": 0.79,
+      "fixed fee": 10,
+      "speed": 40,
+      "load_capacity": 500,
+      "maximum_driving_distance": 10000
+    },
+    "Drone": {
+      "unit_transportation_cost": 0.07,
+      "fixed fee": 5,
+      "speed": 80,
+      "load_capacity": 50,
+      "maximum_driving_distance": 10000,
+      "battery_capacity": 13.8
+    }
+  },
+  "containers": {
+    "c1": {
+      "origin": 701,
+      "orders": [
+        "d5",
+        "d17",
+        "d1",
+        "d11",
+        "d4",
+        "d6"
+      ],
+      "service_time": 53,
+      "weight": 66.99
+    },
+    "c2": {
+      "origin": 701,
+      "orders": [
+        "d2",
+        "d16",
+        "d25",
+        "d10",
+        "d19",
+        "d23"
+      ],
+      "service_time": 59,
+      "weight": 99.39
+    },
+    "c3": {
+      "origin": 702,
+      "orders": [
+        "d21",
+        "d7",
+        "d15",
+        "d8",
+        "d22",
+        "d3"
+      ],
+      "service_time": 60,
+      "weight": 113.67
+    },
+    "c4": {
+      "origin": 701,
+      "orders": [
+        "d14",
+        "d18",
+        "d24",
+        "d26",
+        "d20",
+        "d12"
+      ],
+      "service_time": 48,
+      "weight": 88.47
+    },
+    "c5": {
+      "origin": 501,
+      "orders": [
+        "d9",
+        "d13"
+      ],
+      "service_time": 34,
+      "weight": 20.85
+    }
+  },
+  "orders": {
+    "delivery": {
+      "d1": {
+        "id": "d1",
+        "destination": 900,
+        "weight": 14.46,
+        "time_window": [
+          90,
+          211
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "d2": {
+        "id": "d2",
+        "destination": 902,
+        "weight": 4.52,
+        "time_window": [
+          68,
+          204
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "d3": {
+        "id": "d3",
+        "destination": 904,
+        "weight": 18.44,
+        "time_window": [
+          52,
+          198
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "d4": {
+        "id": "d4",
+        "destination": 905,
+        "weight": 26.43,
+        "time_window": [
+          67,
+          214
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "d5": {
+        "id": "d5",
+        "destination": 906,
+        "weight": 0.22,
+        "time_window": [
+          56,
+          226
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "d6": {
+        "id": "d6",
+        "destination": 909,
+        "weight": 7.9,
+        "time_window": [
+          94,
+          155
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "d7": {
+        "id": "d7",
+        "destination": 910,
+        "weight": 10.81,
+        "time_window": [
+          58,
+          198
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "d8": {
+        "id": "d8",
+        "destination": 912,
+        "weight": 26.0,
+        "time_window": [
+          93,
+          221
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "d9": {
+        "id": "d9",
+        "destination": 915,
+        "weight": 19.03,
+        "time_window": [
+          95,
+          180
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "d10": {
+        "id": "d10",
+        "destination": 916,
+        "weight": 7.75,
+        "time_window": [
+          69,
+          220
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "d11": {
+        "id": "d11",
+        "destination": 919,
+        "weight": 11.3,
+        "time_window": [
+          87,
+          230
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "d12": {
+        "id": "d12",
+        "destination": 921,
+        "weight": 10.59,
+        "time_window": [
+          72,
+          227
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "d13": {
+        "id": "d13",
+        "destination": 923,
+        "weight": 1.82,
+        "time_window": [
+          93,
+          152
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "d14": {
+        "id": "d14",
+        "destination": 924,
+        "weight": 13.69,
+        "time_window": [
+          87,
+          226
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "d15": {
+        "id": "d15",
+        "destination": 925,
+        "weight": 9.38,
+        "time_window": [
+          73,
+          226
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "d16": {
+        "id": "d16",
+        "destination": 927,
+        "weight": 24.39,
+        "time_window": [
+          86,
+          237
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "d17": {
+        "id": "d17",
+        "destination": 928,
+        "weight": 6.68,
+        "time_window": [
+          67,
+          180
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "d18": {
+        "id": "d18",
+        "destination": 931,
+        "weight": 18.02,
+        "time_window": [
+          71,
+          236
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "d19": {
+        "id": "d19",
+        "destination": 932,
+        "weight": 25.67,
+        "time_window": [
+          60,
+          160
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "d20": {
+        "id": "d20",
+        "destination": 935,
+        "weight": 6.75,
+        "time_window": [
+          57,
+          154
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "d21": {
+        "id": "d21",
+        "destination": 936,
+        "weight": 24.2,
+        "time_window": [
+          86,
+          173
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "d22": {
+        "id": "d22",
+        "destination": 937,
+        "weight": 24.84,
+        "time_window": [
+          55,
+          229
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "d23": {
+        "id": "d23",
+        "destination": 938,
+        "weight": 8.76,
+        "time_window": [
+          100,
+          184
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "d24": {
+        "id": "d24",
+        "destination": 940,
+        "weight": 17.05,
+        "time_window": [
+          52,
+          202
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "d25": {
+        "id": "d25",
+        "destination": 941,
+        "weight": 28.3,
+        "time_window": [
+          89,
+          215
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "d26": {
+        "id": "d26",
+        "destination": 944,
+        "weight": 22.37,
+        "time_window": [
+          98,
+          234
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      }
+    },
+    "pickup": {
+      "p1": {
+        "id": "p1",
+        "origin": 901,
+        "weight": 7.34,
+        "time_window": [
+          202,
+          388
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "p2": {
+        "id": "p2",
+        "origin": 902,
+        "weight": 26.51,
+        "time_window": [
+          227,
+          373
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "p3": {
+        "id": "p3",
+        "origin": 903,
+        "weight": 3.62,
+        "time_window": [
+          232,
+          338
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "p4": {
+        "id": "p4",
+        "origin": 904,
+        "weight": 16.11,
+        "time_window": [
+          203,
+          378
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "p5": {
+        "id": "p5",
+        "origin": 905,
+        "weight": 29.16,
+        "time_window": [
+          234,
+          361
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "p6": {
+        "id": "p6",
+        "origin": 906,
+        "weight": 6.62,
+        "time_window": [
+          207,
+          368
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "p7": {
+        "id": "p7",
+        "origin": 907,
+        "weight": 7.18,
+        "time_window": [
+          217,
+          316
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "p8": {
+        "id": "p8",
+        "origin": 908,
+        "weight": 18.86,
+        "time_window": [
+          225,
+          306
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "p9": {
+        "id": "p9",
+        "origin": 909,
+        "weight": 18.54,
+        "time_window": [
+          233,
+          354
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "p10": {
+        "id": "p10",
+        "origin": 910,
+        "weight": 24.59,
+        "time_window": [
+          203,
+          399
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "p11": {
+        "id": "p11",
+        "origin": 911,
+        "weight": 2.05,
+        "time_window": [
+          202,
+          391
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "p12": {
+        "id": "p12",
+        "origin": 913,
+        "weight": 9.44,
+        "time_window": [
+          222,
+          349
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "p13": {
+        "id": "p13",
+        "origin": 915,
+        "weight": 5.73,
+        "time_window": [
+          221,
+          354
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "p14": {
+        "id": "p14",
+        "origin": 918,
+        "weight": 2.4,
+        "time_window": [
+          211,
+          305
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "p15": {
+        "id": "p15",
+        "origin": 921,
+        "weight": 24.03,
+        "time_window": [
+          239,
+          355
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "p16": {
+        "id": "p16",
+        "origin": 924,
+        "weight": 28.51,
+        "time_window": [
+          226,
+          358
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "p17": {
+        "id": "p17",
+        "origin": 925,
+        "weight": 8.1,
+        "time_window": [
+          237,
+          309
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "p18": {
+        "id": "p18",
+        "origin": 926,
+        "weight": 3.91,
+        "time_window": [
+          201,
+          341
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "p19": {
+        "id": "p19",
+        "origin": 929,
+        "weight": 13.92,
+        "time_window": [
+          207,
+          393
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "p20": {
+        "id": "p20",
+        "origin": 935,
+        "weight": 17.63,
+        "time_window": [
+          200,
+          360
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "p21": {
+        "id": "p21",
+        "origin": 937,
+        "weight": 2.75,
+        "time_window": [
+          206,
+          384
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "p22": {
+        "id": "p22",
+        "origin": 938,
+        "weight": 0.7,
+        "time_window": [
+          207,
+          303
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "p23": {
+        "id": "p23",
+        "origin": 944,
+        "weight": 23.02,
+        "time_window": [
+          232,
+          367
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "p24": {
+        "id": "p24",
+        "origin": 945,
+        "weight": 22.47,
+        "time_window": [
+          235,
+          307
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      },
+      "p25": {
+        "id": "p25",
+        "origin": 947,
+        "weight": 2.32,
+        "time_window": [
+          211,
+          382
+        ],
+        "service_time": 8.0,
+        "floor": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "old": {
+    "cost": 31352.825861750465,
+    "check": "(False, 30000.0, {'missing_orders': [], 'duplicate_orders': [], 'timewindow_violations': [], 'capacity_violations': [], 'distance_violations': [], 'drone_violations': [(0, 'energy_exceed'), (1, 'energy_exceed'), (2, 'energy_exceed')], 'floor_violations': [], 'unvisited_customers': []})",
+    "parts": {
+      "tractor": 656.4528591684782,
+      "truck": 179.00692175388113,
+      "drone": 517.3660808281074
+    },
+    "seconds": 0.03808780014514923,
+    "calls": 220
+  },
+  "new": {
+    "cost": 1352.8258617504666,
+    "check": "(True, 0.0, {})",
+    "parts": {
+      "tractor": 656.4528591684782,
+      "truck": 179.00692175388113,
+      "drone": 517.3660808281074
+    },
+    "seconds": 0.046460699988529086,
+    "calls": 220
+  },
+  "repro_transport_only": {
+    "tractor": 656.4528591684782,
+    "truck": 179.00692175388113,
+    "drone": 517.3660808281074
+  },
+  "energy": [
+    11.514532181506286,
+    7.560931828689489,
+    10.563427117763599
+  ],
+  "ours": {
+    "seconds": 0.05739299999549985,
+    "calls": 220,
+    "times": [
+      0.12785889999940991,
+      0.060369899962097406,
+      0.05739299999549985,
+      0.053443399956449866,
+      0.045329099986702204
+    ],
+    "base": 11352.825861750467,
+    "violations": [
+      "customer 12 service_start 360.460 exceeds latest 360.000."
+    ]
+  },
+  "without_timing_cache": [
+    0.288630599854514,
+    0.2832176999654621,
+    0.2897526000160724,
+    0.3558180001564324,
+    0.3562526998575777
+  ]
+}

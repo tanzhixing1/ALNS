@@ -1,0 +1,175 @@
+{
+  "instance": "D:\\【1】jx_work\\RL_C_ALNS\\RL_ALNS_整理版\\data\\demo.json",
+  "instance_summary": {
+    "nodes": 10,
+    "customers": 6,
+    "orders": 6,
+    "containers": 1,
+    "road_matrix": false,
+    "units": {
+      "input_distance": "km",
+      "speed": "km/min",
+      "range": "km",
+      "output_distance": "km"
+    },
+    "warnings": []
+  },
+  "search_config": {
+    "max_iter": 20,
+    "remove_ratio": 0.2,
+    "init_temp": 1000,
+    "cooling": 0.995,
+    "seed": 0,
+    "reaction_factor": 0.2,
+    "segment_length": 50,
+    "max_no_improve": 0,
+    "time_limit": 0
+  },
+  "rl_mode": "online_learning",
+  "result": {
+    "algorithm": "rl-alns",
+    "initial_objective": 36.32873523775964,
+    "iterations": 20,
+    "elapsed_seconds": 0.03658619988709688,
+    "stop_reason": "max_iter",
+    "objective": 33.57150530750677,
+    "transport_cost": 33.57150530750677,
+    "waiting_cost": 0.0,
+    "penalty": 0.0,
+    "feasible": true,
+    "violations": {},
+    "operator_counts": {
+      "random+greedy": 0,
+      "random+drone_first": 0,
+      "random+local_greedy": 1,
+      "random+regret2": 2,
+      "cascade+greedy": 2,
+      "cascade+drone_first": 0,
+      "cascade+local_greedy": 6,
+      "cascade+regret2": 2,
+      "worst+greedy": 0,
+      "worst+drone_first": 0,
+      "worst+local_greedy": 1,
+      "worst+regret2": 2,
+      "related+greedy": 3,
+      "related+drone_first": 1,
+      "related+local_greedy": 0,
+      "related+regret2": 0
+    },
+    "alns_weights": {}
+  },
+  "routes": [
+    {
+      "type": "tractor",
+      "id": 0,
+      "path": [
+        0,
+        1,
+        2,
+        3,
+        1,
+        0
+      ],
+      "container": "CT_1",
+      "distance": 0.6,
+      "waiting_time": 0.0,
+      "late_time": 0.0,
+      "energy": 0.0,
+      "arrival_times": [
+        0.0,
+        0.2,
+        0.4,
+        1.5999999999999999,
+        2.9999999999999996,
+        3.1999999999999997
+      ],
+      "departure_times": [
+        0.0,
+        0.2,
+        1.4,
+        2.5999999999999996,
+        2.9999999999999996,
+        3.1999999999999997
+      ],
+      "load": 21.0,
+      "peak_payload": 0.0,
+      "launch_time": null,
+      "recover_time": null
+    },
+    {
+      "type": "truck",
+      "id": 1,
+      "path": [
+        3,
+        4,
+        5,
+        7,
+        9,
+        3
+      ],
+      "hub": 3,
+      "carried_drones": [
+        16
+      ],
+      "max_drones": 3,
+      "distance": 1.7155864878453788,
+      "waiting_time": 0.0,
+      "late_time": 0.0,
+      "energy": 0.0,
+      "arrival_times": [
+        2.5999999999999996,
+        3.2708203932163955,
+        4.606230589824593,
+        6.080572238826132,
+        7.699038082637858,
+        9.173379731639399
+      ],
+      "departure_times": [
+        2.5999999999999996,
+        4.270820393216395,
+        5.606230589824593,
+        7.080572238826132,
+        8.699038082637859,
+        9.173379731639399
+      ],
+      "load": 21.0,
+      "peak_payload": 0.0,
+      "launch_time": null,
+      "recover_time": null,
+      "start_time": 2.5999999999999996
+    },
+    {
+      "type": "drone",
+      "id": 16,
+      "path": [
+        5,
+        6,
+        8,
+        3
+      ],
+      "carrier": 1,
+      "launch_node": 5,
+      "recover_node": 3,
+      "distance": 1.1807223446092154,
+      "waiting_time": 0.6816073833357539,
+      "late_time": 0.0,
+      "energy": 1.0977326035382675,
+      "arrival_times": [
+        5.606230589824593,
+        5.77393568814127,
+        7.156362151670289,
+        8.491772348303645
+      ],
+      "departure_times": [
+        5.606230589824593,
+        6.77393568814127,
+        8.15636215167029,
+        9.173379731639399
+      ],
+      "load": 9.0,
+      "peak_payload": 9.0,
+      "launch_time": 5.606230589824593,
+      "recover_time": 9.173379731639399
+    }
+  ]
+}

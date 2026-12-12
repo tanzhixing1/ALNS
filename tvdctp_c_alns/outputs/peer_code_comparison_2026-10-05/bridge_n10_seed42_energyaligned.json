@@ -1,0 +1,372 @@
+{
+  "description": "Reproduction toy geometry/orders/costs; structural constraints are NOT equivalent; affine flight energy coefficients mapped to reproduction",
+  "units": {
+    "distance": "km",
+    "speed": "km/min",
+    "max_distance": "km"
+  },
+  "coordinate_system": "cartesian",
+  "depot_id": [
+    1
+  ],
+  "trailer_depot_id": [
+    2
+  ],
+  "ports_id": [
+    0
+  ],
+  "hub_id": [
+    3,
+    4
+  ],
+  "customers_id": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "nodes": {
+    "0": [
+      5.0,
+      5.0
+    ],
+    "1": [
+      0.0,
+      12.0
+    ],
+    "2": [
+      8.0,
+      18.0
+    ],
+    "3": [
+      28.0,
+      24.0
+    ],
+    "4": [
+      48.0,
+      18.0
+    ],
+    "5": [
+      45.28011008790642,
+      27.310651349090303
+    ],
+    "6": [
+      48.91971055618944,
+      38.684193278612014
+    ],
+    "7": [
+      16.049625959168928,
+      50.92738347201726
+    ],
+    "8": [
+      44.729007185585175,
+      42.586829432185965
+    ],
+    "9": [
+      17.508886205048473,
+      27.816981267404955
+    ],
+    "10": [
+      27.944315042000994,
+      48.77765950933848
+    ],
+    "11": [
+      39.68620016346858,
+      44.20151098391652
+    ],
+    "12": [
+      31.066810549575237,
+      17.998503758530184
+    ],
+    "13": [
+      35.8471458416809,
+      10.807959268583714
+    ],
+    "14": [
+      47.58814039568103,
+      35.793233561370855
+    ]
+  },
+  "max_drones_per_truck": 3,
+  "parameters": {
+    "Tractor": {
+      "speed": 0.5,
+      "load_capacity": 1000000.0,
+      "fixed fee": 166.0,
+      "unit_transportation_cost": 1.93,
+      "maximum_driving_distance": 1000000.0
+    },
+    "Trailer": {
+      "fixed fee": 0.0,
+      "load_capacity": 1000000.0
+    },
+    "Truck": {
+      "speed": 0.6666666666666666,
+      "load_capacity": 500.0,
+      "fixed fee": 59.0,
+      "unit_transportation_cost": 0.875,
+      "maximum_driving_distance": 1000000.0
+    },
+    "Drone": {
+      "speed": 1.3333333333333333,
+      "load_capacity": 30.0,
+      "fixed fee": 169.0,
+      "unit_transportation_cost": 0.052,
+      "maximum_driving_distance": 90.0,
+      "battery_capacity": 13.8,
+      "energy_load_coefficient": 0.00625,
+      "energy_base_coefficient": 0.0335
+    }
+  },
+  "orders": {
+    "delivery": {
+      "0": {
+        "destination": 5,
+        "origin": 0,
+        "weight": 3.0,
+        "time_window": [
+          0.0,
+          360.0
+        ],
+        "service_time": 0.0,
+        "floor": 0
+      },
+      "1": {
+        "destination": 6,
+        "origin": 0,
+        "weight": 15.0,
+        "time_window": [
+          0.0,
+          360.0
+        ],
+        "service_time": 0.0,
+        "floor": 0
+      },
+      "2": {
+        "destination": 7,
+        "origin": 0,
+        "weight": 14.0,
+        "time_window": [
+          0.0,
+          360.0
+        ],
+        "service_time": 0.0,
+        "floor": 0
+      },
+      "3": {
+        "destination": 8,
+        "origin": 0,
+        "weight": 7.0,
+        "time_window": [
+          0.0,
+          360.0
+        ],
+        "service_time": 0.0,
+        "floor": 1
+      },
+      "4": {
+        "destination": 9,
+        "origin": 0,
+        "weight": 1.0,
+        "time_window": [
+          0.0,
+          360.0
+        ],
+        "service_time": 0.0,
+        "floor": 0
+      },
+      "5": {
+        "destination": 10,
+        "origin": 0,
+        "weight": 20.0,
+        "time_window": [
+          0.0,
+          360.0
+        ],
+        "service_time": 0.0,
+        "floor": 1
+      },
+      "6": {
+        "destination": 11,
+        "origin": 0,
+        "weight": 9.0,
+        "time_window": [
+          0.0,
+          360.0
+        ],
+        "service_time": 0.0,
+        "floor": 1
+      },
+      "7": {
+        "destination": 12,
+        "origin": 0,
+        "weight": 18.0,
+        "time_window": [
+          0.0,
+          360.0
+        ],
+        "service_time": 0.0,
+        "floor": 0
+      },
+      "8": {
+        "destination": 13,
+        "origin": 0,
+        "weight": 14.0,
+        "time_window": [
+          0.0,
+          360.0
+        ],
+        "service_time": 0.0,
+        "floor": 0
+      },
+      "9": {
+        "destination": 14,
+        "origin": 0,
+        "weight": 16.0,
+        "time_window": [
+          0.0,
+          360.0
+        ],
+        "service_time": 0.0,
+        "floor": 1
+      }
+    },
+    "pickup": {
+      "P0": {
+        "origin": 5,
+        "destination": 3,
+        "weight": 15.0,
+        "time_window": [
+          0.0,
+          360.0
+        ],
+        "service_time": 0.0,
+        "floor": 0
+      },
+      "P1": {
+        "origin": 6,
+        "destination": 3,
+        "weight": 4.0,
+        "time_window": [
+          0.0,
+          360.0
+        ],
+        "service_time": 0.0,
+        "floor": 0
+      },
+      "P2": {
+        "origin": 7,
+        "destination": 3,
+        "weight": 7.0,
+        "time_window": [
+          0.0,
+          360.0
+        ],
+        "service_time": 0.0,
+        "floor": 0
+      },
+      "P3": {
+        "origin": 8,
+        "destination": 3,
+        "weight": 9.0,
+        "time_window": [
+          0.0,
+          360.0
+        ],
+        "service_time": 0.0,
+        "floor": 1
+      },
+      "P4": {
+        "origin": 9,
+        "destination": 3,
+        "weight": 10.0,
+        "time_window": [
+          0.0,
+          360.0
+        ],
+        "service_time": 0.0,
+        "floor": 0
+      },
+      "P5": {
+        "origin": 10,
+        "destination": 3,
+        "weight": 0.0,
+        "time_window": [
+          0.0,
+          360.0
+        ],
+        "service_time": 0.0,
+        "floor": 1
+      },
+      "P6": {
+        "origin": 11,
+        "destination": 3,
+        "weight": 11.0,
+        "time_window": [
+          0.0,
+          360.0
+        ],
+        "service_time": 0.0,
+        "floor": 1
+      },
+      "P7": {
+        "origin": 12,
+        "destination": 3,
+        "weight": 3.0,
+        "time_window": [
+          0.0,
+          360.0
+        ],
+        "service_time": 0.0,
+        "floor": 0
+      },
+      "P8": {
+        "origin": 13,
+        "destination": 3,
+        "weight": 15.0,
+        "time_window": [
+          0.0,
+          360.0
+        ],
+        "service_time": 0.0,
+        "floor": 0
+      },
+      "P9": {
+        "origin": 14,
+        "destination": 3,
+        "weight": 14.0,
+        "time_window": [
+          0.0,
+          360.0
+        ],
+        "service_time": 0.0,
+        "floor": 1
+      }
+    }
+  },
+  "containers": {
+    "0": {
+      "origin": 0,
+      "orders": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "weight": 117.0,
+      "service_time": 0
+    }
+  }
+}

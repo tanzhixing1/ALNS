@@ -1,0 +1,349 @@
+{
+  "depot_id": [
+    0
+  ],
+  "trailer_depot_id": [
+    1
+  ],
+  "ports_id": [
+    2
+  ],
+  "hub_id": [
+    3,
+    4
+  ],
+  "customers_id": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "nodes": {
+    "0": [
+      10.0,
+      17.0
+    ],
+    "1": [
+      6.0,
+      1.0
+    ],
+    "2": [
+      8.0,
+      4.0
+    ],
+    "3": [
+      50.0,
+      42.0
+    ],
+    "4": [
+      11.0,
+      23.0
+    ],
+    "5": [
+      121.0,
+      100.0
+    ],
+    "6": [
+      106.0,
+      119.0
+    ],
+    "7": [
+      113.0,
+      104.0
+    ],
+    "8": [
+      114.0,
+      126.0
+    ],
+    "9": [
+      133.0,
+      121.0
+    ],
+    "10": [
+      139.0,
+      139.0
+    ],
+    "11": [
+      112.0,
+      133.0
+    ],
+    "12": [
+      123.0,
+      145.0
+    ],
+    "13": [
+      114.0,
+      145.0
+    ],
+    "14": [
+      144.0,
+      131.0
+    ],
+    "15": [
+      128.0,
+      108.0
+    ],
+    "16": [
+      150.0,
+      126.0
+    ],
+    "17": [
+      132.0,
+      124.0
+    ],
+    "18": [
+      100.0,
+      127.0
+    ],
+    "19": [
+      140.0,
+      119.0
+    ]
+  },
+  "parameters": {
+    "Tractor": {
+      "unit_transportation_cost": 0.79,
+      "fixed fee": 10.0,
+      "speed": 40.0,
+      "maximum_driving_distance": 100000.0
+    },
+    "Trailer": {
+      "fixed fee": 20.0,
+      "maximum_driving_distance": 100000.0
+    },
+    "Truck": {
+      "unit_transportation_cost": 0.79,
+      "fixed fee": 10.0,
+      "speed": 40.0,
+      "load_capacity": 500.0,
+      "maximum_driving_distance": 100000.0
+    },
+    "Drone": {
+      "unit_transportation_cost": 0.07,
+      "fixed fee": 5.0,
+      "speed": 80.0,
+      "load_capacity": 50.0,
+      "maximum_driving_distance": 100000.0,
+      "battery_capacity": 13.8
+    }
+  },
+  "containers": {
+    "CT_1": {
+      "origin": 3,
+      "orders": [
+        "C_1",
+        "C_6",
+        "C_9",
+        "C_8",
+        "C_10"
+      ],
+      "service_time": 4.0,
+      "weight": 43.0
+    },
+    "CT_2": {
+      "origin": 3,
+      "orders": [
+        "C_4",
+        "C_13",
+        "C_15",
+        "C_5",
+        "C_7"
+      ],
+      "service_time": 4.0,
+      "weight": 40.0
+    },
+    "CT_3": {
+      "origin": 3,
+      "orders": [
+        "C_2",
+        "C_12",
+        "C_3",
+        "C_14",
+        "C_11"
+      ],
+      "service_time": 5.0,
+      "weight": 53.0
+    }
+  },
+  "orders": {
+    "delivery": {
+      "C_1": {
+        "id": "C_1",
+        "destination": 5,
+        "weight": 17.0,
+        "time_window": [
+          2.0,
+          107.0
+        ],
+        "service_time": 12.0,
+        "floor": 0
+      },
+      "C_2": {
+        "id": "C_2",
+        "destination": 6,
+        "weight": 1.0,
+        "time_window": [
+          0.0,
+          108.0
+        ],
+        "service_time": 3.0,
+        "floor": 1
+      },
+      "C_3": {
+        "id": "C_3",
+        "destination": 7,
+        "weight": 17.0,
+        "time_window": [
+          3.0,
+          103.0
+        ],
+        "service_time": 20.0,
+        "floor": 1
+      },
+      "C_4": {
+        "id": "C_4",
+        "destination": 8,
+        "weight": 1.0,
+        "time_window": [
+          4.0,
+          106.0
+        ],
+        "service_time": 17.0,
+        "floor": 0
+      },
+      "C_5": {
+        "id": "C_5",
+        "destination": 9,
+        "weight": 3.0,
+        "time_window": [
+          1.0,
+          116.0
+        ],
+        "service_time": 20.0,
+        "floor": 0
+      },
+      "C_6": {
+        "id": "C_6",
+        "destination": 10,
+        "weight": 7.0,
+        "time_window": [
+          4.0,
+          112.0
+        ],
+        "service_time": 9.0,
+        "floor": 0
+      },
+      "C_7": {
+        "id": "C_7",
+        "destination": 11,
+        "weight": 12.0,
+        "time_window": [
+          1.0,
+          107.0
+        ],
+        "service_time": 15.0,
+        "floor": 0
+      },
+      "C_8": {
+        "id": "C_8",
+        "destination": 12,
+        "weight": 7.0,
+        "time_window": [
+          2.0,
+          102.0
+        ],
+        "service_time": 9.0,
+        "floor": 0
+      },
+      "C_9": {
+        "id": "C_9",
+        "destination": 13,
+        "weight": 6.0,
+        "time_window": [
+          4.0,
+          120.0
+        ],
+        "service_time": 1.0,
+        "floor": 0
+      },
+      "C_10": {
+        "id": "C_10",
+        "destination": 14,
+        "weight": 6.0,
+        "time_window": [
+          1.0,
+          111.0
+        ],
+        "service_time": 16.0,
+        "floor": 0
+      },
+      "C_11": {
+        "id": "C_11",
+        "destination": 15,
+        "weight": 4.0,
+        "time_window": [
+          4.0,
+          106.0
+        ],
+        "service_time": 19.0,
+        "floor": 0
+      },
+      "C_12": {
+        "id": "C_12",
+        "destination": 16,
+        "weight": 6.0,
+        "time_window": [
+          4.0,
+          109.0
+        ],
+        "service_time": 7.0,
+        "floor": 0
+      },
+      "C_13": {
+        "id": "C_13",
+        "destination": 17,
+        "weight": 9.0,
+        "time_window": [
+          1.0,
+          104.0
+        ],
+        "service_time": 3.0,
+        "floor": 1
+      },
+      "C_14": {
+        "id": "C_14",
+        "destination": 18,
+        "weight": 25.0,
+        "time_window": [
+          2.0,
+          116.0
+        ],
+        "service_time": 15.0,
+        "floor": 0
+      },
+      "C_15": {
+        "id": "C_15",
+        "destination": 19,
+        "weight": 15.0,
+        "time_window": [
+          0.0,
+          111.0
+        ],
+        "service_time": 14.0,
+        "floor": 0
+      }
+    },
+    "pickup": {}
+  }
+}

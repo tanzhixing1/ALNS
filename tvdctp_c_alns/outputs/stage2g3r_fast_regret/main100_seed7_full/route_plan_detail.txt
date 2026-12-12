@@ -1,0 +1,659 @@
+﻿TVDCTP-T Route Plan Detail
+================================================================================
+All times are minutes. Distances are kilometers.
+waiting_cost_reported is reported only and is not included in total_cost.
+
+0. Problem Settings and Parameters
+num_orders: 20
+num_customers: 20
+num_containers: 2
+num_transshipments: 2
+candidate_transshipment_nodes: [3, 4]
+owned_num_tractors: 1
+owned_num_trailers: 1
+warehouse_num_vans: {3: 3, 4: 3}
+drones_per_van: 2
+warehouse_num_drones: {3: 6, 4: 6}
+owned_num_vans: 6
+owned_num_drones: 12
+van_home: {'van_0': 3, 'van_1': 3, 'van_2': 3, 'van_3': 4, 'van_4': 4, 'van_5': 4}
+drone_initial_carrier: {'drone_0': 'van_0', 'drone_1': 'van_0', 'drone_2': 'van_1', 'drone_3': 'van_1', 'drone_4': 'van_2', 'drone_5': 'van_2', 'drone_6': 'van_3', 'drone_7': 'van_3', 'drone_8': 'van_4', 'drone_9': 'van_4', 'drone_10': 'van_5', 'drone_11': 'van_5'}
+drone_home_warehouse: {'drone_0': 3, 'drone_1': 3, 'drone_2': 3, 'drone_3': 3, 'drone_4': 3, 'drone_5': 3, 'drone_6': 4, 'drone_7': 4, 'drone_8': 4, 'drone_9': 4, 'drone_10': 4, 'drone_11': 4}
+used_tractors: 1
+used_trailers: 1
+used_vans: 3
+used_drones: 3
+used_drone_sorties: 9
+number_of_same_van_sorties: 7
+number_of_cross_van_sorties: 2
+number_of_multi_customer_sorties: 3
+active_vans_for_routes_png: ['van_0', 'van_1', 'van_2']
+inactive_vans_not_plotted: []
+distance_metric: Euclidean distance
+ground_distance_factor: 1.0
+tractor_speed_kmph: 30.0
+van_speed_kmph: 40.0
+drone_speed_kmph: 80.0
+van_capacity_kg: 500.0
+drone_capacity_kg: 30.0
+drone_endurance_km: 90.0
+drone_battery_capacity_kwh: 13.8
+drone_payload_energy_coeff_rou: 0.5
+drone_base_energy_coeff_rou1: 0.18
+drone_self_weight_kg: 5.0
+tractor_cost_per_km: 1.93
+van_cost_per_km: 0.875
+drone_cost_per_km: 0.052
+tractor_fixed_cost: 166.0
+van_fixed_cost: 59.0
+drone_fixed_cost: 169.0
+default_time_window: (0.0, 360.0)
+customer_service_time_min: 0.0
+drone_energy_formula: energy += [rou * (pickup_load + delivery_load + drone_self_weight) + rou1] * flight_hours
+waiting_cost_in_objective: False
+used_drones_note: physical drone count after assigning drone_id to sorties
+
+一、节点与订单信息表
+node_id | node_type | x | y | delivery_demand | pickup_demand | time_window | service_time | drone_eligible | high_floor | order_id | container_id | assigned_transshipment
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+0 | port | 5.000 | 5.000 |  |  |  |  |  |  |  |  | 
+1 | tractor_depot | 0.000 | 12.000 |  |  |  |  |  |  |  |  | 
+2 | trailer_depot | 8.000 | 18.000 |  |  |  |  |  |  |  |  | 
+3 | warehouse | 28.000 | 24.000 |  |  |  |  |  |  |  |  | 
+4 | warehouse | 48.000 | 18.000 |  |  |  |  |  |  |  |  | 
+5 | customer | 38.879 | 47.477 | 11.0 | 14.0 | (0.0, 360.0) | 0.0 | True | False | 0 | 0 | 3
+6 | customer | 45.354 | 17.909 | 5.0 | 7.0 | (0.0, 360.0) | 0.0 | True | False | 1 | 1 | 3
+7 | customer | 24.907 | 46.436 | 20.0 | 13.0 | (0.0, 360.0) | 0.0 | True | False | 2 | 0 | 3
+8 | customer | 12.226 | 44.134 | 18.0 | 12.0 | (0.0, 360.0) | 0.0 | True | False | 3 | 1 | 3
+9 | customer | 46.274 | 28.589 | 3.0 | 2.0 | (0.0, 360.0) | 0.0 | True | False | 4 | 0 | 3
+10 | customer | 25.030 | 20.251 | 10.0 | 1.0 | (0.0, 360.0) | 0.0 | True | False | 5 | 1 | 3
+11 | customer | 22.959 | 27.583 | 19.0 | 13.0 | (0.0, 360.0) | 0.0 | True | True | 6 | 0 | 3
+12 | customer | 33.696 | 32.354 | 17.0 | 8.0 | (0.0, 360.0) | 0.0 | True | True | 7 | 1 | 3
+13 | customer | 54.807 | 42.877 | 14.0 | 12.0 | (0.0, 360.0) | 0.0 | True | False | 8 | 0 | 3
+14 | customer | 38.754 | 51.514 | 13.0 | 6.0 | (0.0, 360.0) | 0.0 | True | True | 9 | 1 | 3
+15 | customer | 21.258 | 15.049 | 0.0 | 4.0 | (0.0, 360.0) | 0.0 | True | True | 10 | 0 | 3
+16 | customer | 38.339 | 9.933 | 15.0 | 3.0 | (0.0, 360.0) | 0.0 | True | False | 11 | 1 | 3
+17 | customer | 13.534 | 30.655 | 9.0 | 8.0 | (0.0, 360.0) | 0.0 | True | True | 12 | 0 | 3
+18 | customer | 32.047 | 48.355 | 1.0 | 17.0 | (0.0, 360.0) | 0.0 | True | False | 13 | 1 | 3
+19 | customer | 39.057 | 30.621 | 5.0 | 8.0 | (0.0, 360.0) | 0.0 | True | False | 14 | 0 | 3
+20 | customer | 33.366 | 18.891 | 11.0 | 7.0 | (0.0, 360.0) | 0.0 | True | False | 15 | 1 | 3
+21 | customer | 12.507 | 16.466 | 15.0 | 12.0 | (0.0, 360.0) | 0.0 | True | False | 16 | 0 | 3
+22 | customer | 41.757 | 16.827 | 10.0 | 20.0 | (0.0, 360.0) | 0.0 | True | True | 17 | 1 | 3
+23 | customer | 27.890 | 8.164 | 12.0 | 8.0 | (0.0, 360.0) | 0.0 | True | False | 18 | 0 | 3
+24 | customer | 47.692 | 14.796 | 18.0 | 12.0 | (0.0, 360.0) | 0.0 | True | True | 19 | 1 | 3
+
+2. Containers and Stage-1 Tractor/Trailer Drayage
+container_id: 0
+container_origin: 0
+selected_transshipment: 3
+container_id: 1
+container_origin: 0
+selected_transshipment: 3
+
+tractor-trailer-container drayage skeleton:
+tractor_depot_node: 1
+trailer_depot_node: 2
+tractor_home: {'tractor_0': 1}
+trailer_home: {'trailer_0': 2}
+tractor_routes:
+tractor_0:
+node | event | trailer_id | container_id | arrival_time | departure_time | haul_status
+1 | depart_tractor_depot |  |  | 0.000 | 0.000 | tractor_only
+2 | attach_trailer | trailer_0 |  | 20.000 | 20.000 | empty_trailer
+0 | load_container | trailer_0 | 0 | 46.683 | 46.683 | loaded_trailer
+3 | unload_container | trailer_0 | 0 | 106.349 | 106.349 | empty_trailer
+0 | load_container | trailer_0 | 1 | 166.015 | 166.015 | loaded_trailer
+3 | unload_container | trailer_0 | 1 | 225.681 | 225.681 | empty_trailer
+2 | detach_trailer | trailer_0 |  | 267.442 | 267.442 | tractor_only
+1 | return_tractor_depot |  |  | 287.442 | 287.442 | tractor_only
+container_routes:
+container 0: origin=0, assigned_orders=[0, 2, 4, 6, 8, 10, 12, 14, 16, 18], destination_warehouse=3, tractor_id=tractor_0, trailer_id=trailer_0, service_sequence_index=0, load_complete=46.683, unload_complete=106.349
+container 1: origin=0, assigned_orders=[1, 3, 5, 7, 9, 11, 13, 15, 17, 19], destination_warehouse=3, tractor_id=tractor_0, trailer_id=trailer_0, service_sequence_index=1, load_complete=166.015, unload_complete=225.681
+warehouse_ready_time: {3: 225.68053481036827}
+tractor route paths:
+tractor_0: 1 -> 2 -> 0 -> 3 -> 0 -> 3 -> 2 -> 1
+tractor/trailer segments:
+tractor_id | segment | from | to | from_event | to_event | trailer_id | container_id | haul_status_from | haul_status_to | distance | travel_time | departure_time_from | arrival_time_at_to | departure_time_at_to
+tractor_0 | 1 | 1 | 2 | depart_tractor_depot | attach_trailer | trailer_0 |  | tractor_only | empty_trailer | 10.000 | 20.000 | 0.000 | 20.000 | 20.000
+tractor_0 | 2 | 2 | 0 | attach_trailer | load_container | trailer_0 | 0 | empty_trailer | loaded_trailer | 13.342 | 26.683 | 20.000 | 46.683 | 46.683
+tractor_0 | 3 | 0 | 3 | load_container | unload_container | trailer_0 | 0 | loaded_trailer | empty_trailer | 29.833 | 59.666 | 46.683 | 106.349 | 106.349
+tractor_0 | 4 | 3 | 0 | unload_container | load_container | trailer_0 | 1 | empty_trailer | loaded_trailer | 29.833 | 59.666 | 106.349 | 166.015 | 166.015
+tractor_0 | 5 | 0 | 3 | load_container | unload_container | trailer_0 | 1 | loaded_trailer | empty_trailer | 29.833 | 59.666 | 166.015 | 225.681 | 225.681
+tractor_0 | 6 | 3 | 2 | unload_container | detach_trailer | trailer_0 | 1 | empty_trailer | tractor_only | 20.881 | 41.761 | 225.681 | 267.442 | 267.442
+tractor_0 | 7 | 2 | 1 | detach_trailer | return_tractor_depot |  |  | tractor_only | tractor_only | 10.000 | 20.000 | 267.442 | 287.442 | 287.442
+container ready time at selected_transshipment: 225.681
+
+三、二阶段 van 路线
+van_route: 3 -> 18 -> 7 -> 3
+van_routes by van_id:
+van_0: 3 -> 18 -> 7 -> 3
+van_1: 3 -> 19 -> 3
+van_2: 3 -> 10 -> 23 -> 16 -> 6 -> 4
+
+warehouse ready / van departure checks:
+van_id | warehouse | warehouse_ready_time | van_departure_time | ok
+van_0 | 3 | 225.681 | 225.681 | True
+van_1 | 3 | 225.681 | 225.681 | True
+van_2 | 3 | 225.681 | 225.681 | True
+
+van_id: van_0
+route: 3 -> 18 -> 7 -> 3
+from | to | distance | travel_time | arrival_time_at_to | departure_time_from | service_start | service_finish | time_window | time_window_ok | load_departure_from | load_arrival_at_to | delivered_at_to | picked_up_at_to | launched_payload_at_to | recovered_pickup_at_to | load_departure_at_to
+3 | 18 | 24.689 | 37.034 | 262.714 | 225.681 | 262.714 | 262.714 | (0.0, 360.0) | True | 66.000 | 66.000 | 1.000 | 17.000 | 13.000 | 20.000 | 89.000
+18 | 7 | 7.393 | 11.090 | 293.904 | 282.814 | 293.904 | 293.904 | (0.0, 360.0) | True | 89.000 | 89.000 | 20.000 | 13.000 | 32.000 | 33.000 | 83.000
+7 | 3 | 22.649 | 33.973 | 347.209 | 313.236 |  |  |  |  | 83.000 | 83.000 | 0.000 | 0.000 | 0.000 | 0.000 | 83.000
+
+van node load updates (van_0):
+van_id | route_index | node | delivery_arrival | pickup_arrival | load_arrival | delivered_here | picked_up_here | launched_delivery_here | recovered_pickup_here | delivery_departure | pickup_departure | load_departure
+van_0 | 0 | 3 | 94.000 | 0.000 | 94.000 | 0.000 | 0.000 | 28.000 | 0.000 | 66.000 | 0.000 | 66.000
+van_0 | 1 | 18 | 66.000 | 0.000 | 66.000 | 1.000 | 17.000 | 13.000 | 20.000 | 52.000 | 37.000 | 89.000
+van_0 | 2 | 7 | 52.000 | 37.000 | 89.000 | 20.000 | 13.000 | 32.000 | 33.000 | 0.000 | 83.000 | 83.000
+van_0 | 3 | 3 | 0.000 | 83.000 | 83.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 83.000 | 83.000
+
+van_id: van_1
+route: 3 -> 19 -> 3
+from | to | distance | travel_time | arrival_time_at_to | departure_time_from | service_start | service_finish | time_window | time_window_ok | load_departure_from | load_arrival_at_to | delivered_at_to | picked_up_at_to | launched_payload_at_to | recovered_pickup_at_to | load_departure_at_to
+3 | 19 | 12.888 | 19.331 | 245.012 | 225.681 | 245.012 | 245.012 | (0.0, 360.0) | True | 16.000 | 16.000 | 5.000 | 8.000 | 11.000 | 10.000 | 18.000
+19 | 3 | 12.888 | 19.331 | 273.216 | 253.885 |  |  |  |  | 18.000 | 18.000 | 0.000 | 0.000 | 0.000 | 0.000 | 18.000
+
+van node load updates (van_1):
+van_id | route_index | node | delivery_arrival | pickup_arrival | load_arrival | delivered_here | picked_up_here | launched_delivery_here | recovered_pickup_here | delivery_departure | pickup_departure | load_departure
+van_1 | 0 | 3 | 36.000 | 0.000 | 36.000 | 0.000 | 0.000 | 20.000 | 0.000 | 16.000 | 0.000 | 16.000
+van_1 | 1 | 19 | 16.000 | 0.000 | 16.000 | 5.000 | 8.000 | 11.000 | 10.000 | 0.000 | 18.000 | 18.000
+van_1 | 2 | 3 | 0.000 | 18.000 | 18.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 18.000 | 18.000
+
+van_id: van_2
+route: 3 -> 10 -> 23 -> 16 -> 6 -> 4
+from | to | distance | travel_time | arrival_time_at_to | departure_time_from | service_start | service_finish | time_window | time_window_ok | load_departure_from | load_arrival_at_to | delivered_at_to | picked_up_at_to | launched_payload_at_to | recovered_pickup_at_to | load_departure_at_to
+3 | 10 | 4.783 | 7.174 | 232.855 | 225.681 | 232.855 | 232.855 | (0.0, 360.0) | True | 70.000 | 70.000 | 10.000 | 1.000 | 0.000 | 0.000 | 61.000
+10 | 23 | 12.420 | 18.630 | 251.485 | 232.855 | 251.485 | 251.485 | (0.0, 360.0) | True | 61.000 | 61.000 | 12.000 | 8.000 | 0.000 | 23.000 | 80.000
+23 | 16 | 10.598 | 15.897 | 276.419 | 260.523 | 276.419 | 276.419 | (0.0, 360.0) | True | 80.000 | 80.000 | 15.000 | 3.000 | 18.000 | 0.000 | 50.000
+16 | 6 | 10.622 | 15.933 | 292.352 | 276.419 | 292.352 | 292.352 | (0.0, 360.0) | True | 50.000 | 50.000 | 5.000 | 7.000 | 10.000 | 32.000 | 74.000
+6 | 4 | 2.647 | 3.971 | 301.958 | 297.987 |  |  |  |  | 74.000 | 74.000 | 0.000 | 0.000 | 0.000 | 12.000 | 86.000
+
+van node load updates (van_2):
+van_id | route_index | node | delivery_arrival | pickup_arrival | load_arrival | delivered_here | picked_up_here | launched_delivery_here | recovered_pickup_here | delivery_departure | pickup_departure | load_departure
+van_2 | 0 | 3 | 96.000 | 0.000 | 96.000 | 0.000 | 0.000 | 26.000 | 0.000 | 70.000 | 0.000 | 70.000
+van_2 | 1 | 10 | 70.000 | 0.000 | 70.000 | 10.000 | 1.000 | 0.000 | 0.000 | 60.000 | 1.000 | 61.000
+van_2 | 2 | 23 | 60.000 | 1.000 | 61.000 | 12.000 | 8.000 | 0.000 | 23.000 | 48.000 | 32.000 | 80.000
+van_2 | 3 | 16 | 48.000 | 32.000 | 80.000 | 15.000 | 3.000 | 18.000 | 0.000 | 15.000 | 35.000 | 50.000
+van_2 | 4 | 6 | 15.000 | 35.000 | 50.000 | 5.000 | 7.000 | 10.000 | 32.000 | 0.000 | 74.000 | 74.000
+van_2 | 5 | 4 | 0.000 | 74.000 | 74.000 | 0.000 | 0.000 | 0.000 | 12.000 | 0.000 | 86.000 | 86.000
+
+
+四、无人机 sorties
+Drone sortie 1:
+- sortie_id: 1
+- drone_id: drone_2
+- launch_van_id: van_1
+- recovery_van_id: van_1
+- launch_node: 3
+- launch_position: 0
+- launch_time: 225.681
+- customers: [9, 12]
+- recovery_node: 19
+- recovery_position: 1
+- recovery_time: 253.885
+- same_node: False
+- same_van_recovery: True
+- cross_van_recovery: False
+- delivery_load_departure: 20.000
+- pickup_load_departure: 0.000
+- effective_weight: 25.000
+- flight_hours: 0.470
+- energy_increment_kwh: 5.526
+- cumulative_energy_kwh: 5.526
+- total_delivery_payload: 20.000
+- total_pickup_payload: 10.000
+- peak_payload: 20.000
+- payload: 20.000
+- total_drone_distance: 37.605
+- total_drone_energy_kwh: 5.526
+- energy: 5.526
+- drone_flight_time: 28.204
+- van_arrival_recovery: 245.012
+- van_waiting_time: 8.873
+- drone_waiting_time: 0.000
+- waiting_time: 8.873
+- endurance_feasible: True
+- battery_feasible: True
+- payload_feasible: True
+  drone_route: 3 -> 9 -> 12 -> 19
+  drone segments:
+  from | to | distance | travel_time | arrival_time_at_to | service_start | service_finish | time_window | time_window_ok | delivery_load_departure | pickup_load_departure | effective_weight | flight_hours | delivered_at_to | picked_up_at_to | payload_after_service_at_to | energy_increment_kwh | cumulative_energy_kwh
+  3 | 9 | 18.841 | 14.131 | 239.812 | 239.812 | 239.812 | (0.0, 360.0) | True | 20.000 | 0.000 | 25.000 | 0.236 | 3.000 | 2.000 | 19.000 | 2.986 | 2.986
+  9 | 12 | 13.130 | 9.847 | 249.659 | 249.659 | 249.659 | (0.0, 360.0) | True | 17.000 | 2.000 | 24.000 | 0.164 | 17.000 | 8.000 | 10.000 | 1.999 | 4.985
+  12 | 19 | 5.634 | 4.226 | 253.885 |  |  |  |  | 0.000 | 10.000 | 15.000 | 0.070 | 0.000 | 0.000 | 10.000 | 0.541 | 5.526
+  drone customers:
+  customer_id | arrival_time | service_start | service_finish | time_window | time_window_ok
+  9 | 239.812 | 239.812 | 239.812 | (0.0, 360.0) | True
+  12 | 249.659 | 249.659 | 249.659 | (0.0, 360.0) | True
+
+Drone sortie 2:
+- sortie_id: 2
+- drone_id: drone_0
+- launch_van_id: van_0
+- recovery_van_id: van_0
+- launch_node: 3
+- launch_position: 0
+- launch_time: 225.681
+- customers: [11, 17]
+- recovery_node: 7
+- recovery_position: 2
+- recovery_time: 293.904
+- same_node: False
+- same_van_recovery: True
+- cross_van_recovery: False
+- delivery_load_departure: 28.000
+- pickup_load_departure: 0.000
+- effective_weight: 33.000
+- flight_hours: 0.444
+- energy_increment_kwh: 6.189
+- cumulative_energy_kwh: 6.189
+- total_delivery_payload: 28.000
+- total_pickup_payload: 21.000
+- peak_payload: 28.000
+- payload: 28.000
+- total_drone_distance: 35.550
+- total_drone_energy_kwh: 6.189
+- energy: 6.189
+- drone_flight_time: 26.662
+- van_arrival_recovery: 293.904
+- van_waiting_time: 0.000
+- drone_waiting_time: 41.561
+- waiting_time: 41.561
+- endurance_feasible: True
+- battery_feasible: True
+- payload_feasible: True
+  drone_route: 3 -> 11 -> 17 -> 7
+  drone segments:
+  from | to | distance | travel_time | arrival_time_at_to | service_start | service_finish | time_window | time_window_ok | delivery_load_departure | pickup_load_departure | effective_weight | flight_hours | delivered_at_to | picked_up_at_to | payload_after_service_at_to | energy_increment_kwh | cumulative_energy_kwh
+  3 | 11 | 6.185 | 4.638 | 230.319 | 230.319 | 230.319 | (0.0, 360.0) | True | 28.000 | 0.000 | 33.000 | 0.077 | 19.000 | 13.000 | 22.000 | 1.289 | 1.289
+  11 | 17 | 9.913 | 7.435 | 237.754 | 237.754 | 237.754 | (0.0, 360.0) | True | 9.000 | 13.000 | 27.000 | 0.124 | 9.000 | 8.000 | 21.000 | 1.695 | 2.985
+  17 | 7 | 19.452 | 14.589 | 293.904 |  |  |  |  | 0.000 | 21.000 | 26.000 | 0.243 | 0.000 | 0.000 | 21.000 | 3.205 | 6.189
+  drone customers:
+  customer_id | arrival_time | service_start | service_finish | time_window | time_window_ok
+  11 | 230.319 | 230.319 | 230.319 | (0.0, 360.0) | True
+  17 | 237.754 | 237.754 | 237.754 | (0.0, 360.0) | True
+
+Drone sortie 3:
+- sortie_id: 3
+- drone_id: drone_4
+- launch_van_id: van_2
+- recovery_van_id: van_2
+- launch_node: 3
+- launch_position: 0
+- launch_time: 225.681
+- customers: [20, 15, 21]
+- recovery_node: 23
+- recovery_position: 2
+- recovery_time: 260.523
+- same_node: False
+- same_van_recovery: True
+- cross_van_recovery: False
+- delivery_load_departure: 26.000
+- pickup_load_departure: 0.000
+- effective_weight: 31.000
+- flight_hours: 0.581
+- energy_increment_kwh: 8.460
+- cumulative_energy_kwh: 8.460
+- total_delivery_payload: 26.000
+- total_pickup_payload: 23.000
+- peak_payload: 26.000
+- payload: 26.000
+- total_drone_distance: 46.456
+- total_drone_energy_kwh: 8.460
+- energy: 8.460
+- drone_flight_time: 34.842
+- van_arrival_recovery: 251.485
+- van_waiting_time: 9.038
+- drone_waiting_time: 0.000
+- waiting_time: 9.038
+- endurance_feasible: True
+- battery_feasible: True
+- payload_feasible: True
+  drone_route: 3 -> 20 -> 15 -> 21 -> 23
+  drone segments:
+  from | to | distance | travel_time | arrival_time_at_to | service_start | service_finish | time_window | time_window_ok | delivery_load_departure | pickup_load_departure | effective_weight | flight_hours | delivered_at_to | picked_up_at_to | payload_after_service_at_to | energy_increment_kwh | cumulative_energy_kwh
+  3 | 20 | 7.409 | 5.557 | 231.237 | 231.237 | 231.237 | (0.0, 360.0) | True | 26.000 | 0.000 | 31.000 | 0.093 | 11.000 | 7.000 | 22.000 | 1.452 | 1.452
+  20 | 15 | 12.702 | 9.527 | 240.764 | 240.764 | 240.764 | (0.0, 360.0) | True | 15.000 | 7.000 | 27.000 | 0.159 | 0.000 | 4.000 | 26.000 | 2.172 | 3.624
+  15 | 21 | 8.865 | 6.649 | 247.413 | 247.413 | 247.413 | (0.0, 360.0) | True | 15.000 | 11.000 | 31.000 | 0.111 | 15.000 | 12.000 | 23.000 | 1.738 | 5.362
+  21 | 23 | 17.480 | 13.110 | 260.523 |  |  |  |  | 0.000 | 23.000 | 28.000 | 0.218 | 0.000 | 0.000 | 23.000 | 3.098 | 8.460
+  drone customers:
+  customer_id | arrival_time | service_start | service_finish | time_window | time_window_ok
+  20 | 231.237 | 231.237 | 231.237 | (0.0, 360.0) | True
+  15 | 240.764 | 240.764 | 240.764 | (0.0, 360.0) | True
+  21 | 247.413 | 247.413 | 247.413 | (0.0, 360.0) | True
+
+Drone sortie 4:
+- sortie_id: 4
+- drone_id: drone_2
+- launch_van_id: van_1
+- recovery_van_id: van_0
+- launch_node: 19
+- launch_position: 1
+- launch_time: 253.885
+- customers: [5]
+- recovery_node: 18
+- recovery_position: 1
+- recovery_time: 271.694
+- same_node: False
+- same_van_recovery: False
+- cross_van_recovery: True
+- delivery_load_departure: 11.000
+- pickup_load_departure: 0.000
+- effective_weight: 16.000
+- flight_hours: 0.297
+- energy_increment_kwh: 2.557
+- cumulative_energy_kwh: 2.557
+- total_delivery_payload: 11.000
+- total_pickup_payload: 14.000
+- peak_payload: 14.000
+- payload: 14.000
+- total_drone_distance: 23.746
+- total_drone_energy_kwh: 2.557
+- energy: 2.557
+- drone_flight_time: 17.809
+- van_arrival_recovery: 262.714
+- van_waiting_time: 8.979
+- drone_waiting_time: 0.000
+- waiting_time: 8.979
+- endurance_feasible: True
+- battery_feasible: True
+- payload_feasible: True
+  drone_route: 19 -> 5 -> 18
+  drone segments:
+  from | to | distance | travel_time | arrival_time_at_to | service_start | service_finish | time_window | time_window_ok | delivery_load_departure | pickup_load_departure | effective_weight | flight_hours | delivered_at_to | picked_up_at_to | payload_after_service_at_to | energy_increment_kwh | cumulative_energy_kwh
+  19 | 5 | 16.857 | 12.643 | 266.527 | 266.527 | 266.527 | (0.0, 360.0) | True | 11.000 | 0.000 | 16.000 | 0.211 | 11.000 | 14.000 | 14.000 | 1.724 | 1.724
+  5 | 18 | 6.888 | 5.166 | 271.694 |  |  |  |  | 0.000 | 14.000 | 19.000 | 0.086 | 0.000 | 0.000 | 14.000 | 0.833 | 2.557
+  drone customers:
+  customer_id | arrival_time | service_start | service_finish | time_window | time_window_ok
+  5 | 266.527 | 266.527 | 266.527 | (0.0, 360.0) | True
+
+Drone sortie 5:
+- sortie_id: 5
+- drone_id: drone_4
+- launch_van_id: van_2
+- recovery_van_id: van_2
+- launch_node: 6
+- launch_position: 4
+- launch_time: 292.352
+- customers: [22]
+- recovery_node: 6
+- recovery_position: 4
+- recovery_time: 297.987
+- same_node: True
+- same_van_recovery: True
+- cross_van_recovery: False
+- delivery_load_departure: 10.000
+- pickup_load_departure: 0.000
+- effective_weight: 15.000
+- flight_hours: 0.094
+- energy_increment_kwh: 0.956
+- cumulative_energy_kwh: 0.956
+- total_delivery_payload: 10.000
+- total_pickup_payload: 20.000
+- peak_payload: 20.000
+- payload: 20.000
+- total_drone_distance: 7.513
+- total_drone_energy_kwh: 0.956
+- energy: 0.956
+- drone_flight_time: 5.635
+- van_arrival_recovery: 292.352
+- van_waiting_time: 5.635
+- drone_waiting_time: 0.000
+- waiting_time: 5.635
+- endurance_feasible: True
+- battery_feasible: True
+- payload_feasible: True
+  drone_route: 6 -> 22 -> 6
+  drone segments:
+  from | to | distance | travel_time | arrival_time_at_to | service_start | service_finish | time_window | time_window_ok | delivery_load_departure | pickup_load_departure | effective_weight | flight_hours | delivered_at_to | picked_up_at_to | payload_after_service_at_to | energy_increment_kwh | cumulative_energy_kwh
+  6 | 22 | 3.756 | 2.817 | 295.170 | 295.170 | 295.170 | (0.0, 360.0) | True | 10.000 | 0.000 | 15.000 | 0.047 | 10.000 | 20.000 | 20.000 | 0.361 | 0.361
+  22 | 6 | 3.756 | 2.817 | 297.987 |  |  |  |  | 0.000 | 20.000 | 25.000 | 0.047 | 0.000 | 0.000 | 20.000 | 0.595 | 0.956
+  drone customers:
+  customer_id | arrival_time | service_start | service_finish | time_window | time_window_ok
+  22 | 295.170 | 295.170 | 295.170 | (0.0, 360.0) | True
+
+Drone sortie 6:
+- sortie_id: 6
+- drone_id: drone_4
+- launch_van_id: van_2
+- recovery_van_id: van_2
+- launch_node: 16
+- launch_position: 3
+- launch_time: 276.419
+- customers: [24]
+- recovery_node: 6
+- recovery_position: 4
+- recovery_time: 292.352
+- same_node: False
+- same_van_recovery: True
+- cross_van_recovery: False
+- delivery_load_departure: 18.000
+- pickup_load_departure: 0.000
+- effective_weight: 23.000
+- flight_hours: 0.180
+- energy_increment_kwh: 1.961
+- cumulative_energy_kwh: 1.961
+- total_delivery_payload: 18.000
+- total_pickup_payload: 12.000
+- peak_payload: 18.000
+- payload: 18.000
+- total_drone_distance: 14.434
+- total_drone_energy_kwh: 1.961
+- energy: 1.961
+- drone_flight_time: 10.826
+- van_arrival_recovery: 292.352
+- van_waiting_time: 0.000
+- drone_waiting_time: 5.107
+- waiting_time: 5.107
+- endurance_feasible: True
+- battery_feasible: True
+- payload_feasible: True
+  drone_route: 16 -> 24 -> 6
+  drone segments:
+  from | to | distance | travel_time | arrival_time_at_to | service_start | service_finish | time_window | time_window_ok | delivery_load_departure | pickup_load_departure | effective_weight | flight_hours | delivered_at_to | picked_up_at_to | payload_after_service_at_to | energy_increment_kwh | cumulative_energy_kwh
+  16 | 24 | 10.541 | 7.906 | 284.325 | 284.325 | 284.325 | (0.0, 360.0) | True | 18.000 | 0.000 | 23.000 | 0.132 | 18.000 | 12.000 | 12.000 | 1.539 | 1.539
+  24 | 6 | 3.893 | 2.920 | 292.352 |  |  |  |  | 0.000 | 12.000 | 17.000 | 0.049 | 0.000 | 0.000 | 12.000 | 0.422 | 1.961
+  drone customers:
+  customer_id | arrival_time | service_start | service_finish | time_window | time_window_ok
+  24 | 284.325 | 284.325 | 284.325 | (0.0, 360.0) | True
+
+Drone sortie 7:
+- sortie_id: 7
+- drone_id: drone_2
+- launch_van_id: van_0
+- recovery_van_id: van_0
+- launch_node: 18
+- launch_position: 1
+- launch_time: 271.694
+- customers: [14]
+- recovery_node: 18
+- recovery_position: 1
+- recovery_time: 282.814
+- same_node: True
+- same_van_recovery: True
+- cross_van_recovery: False
+- delivery_load_departure: 13.000
+- pickup_load_departure: 0.000
+- effective_weight: 18.000
+- flight_hours: 0.185
+- energy_increment_kwh: 1.377
+- cumulative_energy_kwh: 1.377
+- total_delivery_payload: 13.000
+- total_pickup_payload: 6.000
+- peak_payload: 13.000
+- payload: 13.000
+- total_drone_distance: 14.827
+- total_drone_energy_kwh: 1.377
+- energy: 1.377
+- drone_flight_time: 11.120
+- van_arrival_recovery: 262.714
+- van_waiting_time: 20.100
+- drone_waiting_time: 0.000
+- waiting_time: 20.100
+- endurance_feasible: True
+- battery_feasible: True
+- payload_feasible: True
+  drone_route: 18 -> 14 -> 18
+  drone segments:
+  from | to | distance | travel_time | arrival_time_at_to | service_start | service_finish | time_window | time_window_ok | delivery_load_departure | pickup_load_departure | effective_weight | flight_hours | delivered_at_to | picked_up_at_to | payload_after_service_at_to | energy_increment_kwh | cumulative_energy_kwh
+  18 | 14 | 7.414 | 5.560 | 277.254 | 277.254 | 277.254 | (0.0, 360.0) | True | 13.000 | 0.000 | 18.000 | 0.093 | 13.000 | 6.000 | 6.000 | 0.851 | 0.851
+  14 | 18 | 7.414 | 5.560 | 282.814 |  |  |  |  | 0.000 | 6.000 | 11.000 | 0.093 | 0.000 | 0.000 | 6.000 | 0.526 | 1.377
+  drone customers:
+  customer_id | arrival_time | service_start | service_finish | time_window | time_window_ok
+  14 | 277.254 | 277.254 | 277.254 | (0.0, 360.0) | True
+
+Drone sortie 8:
+- sortie_id: 8
+- drone_id: drone_0
+- launch_van_id: van_0
+- recovery_van_id: van_0
+- launch_node: 7
+- launch_position: 2
+- launch_time: 293.904
+- customers: [8]
+- recovery_node: 7
+- recovery_position: 2
+- recovery_time: 313.236
+- same_node: True
+- same_van_recovery: True
+- cross_van_recovery: False
+- delivery_load_departure: 18.000
+- pickup_load_departure: 0.000
+- effective_weight: 23.000
+- flight_hours: 0.322
+- energy_increment_kwh: 3.280
+- cumulative_energy_kwh: 3.280
+- total_delivery_payload: 18.000
+- total_pickup_payload: 12.000
+- peak_payload: 18.000
+- payload: 18.000
+- total_drone_distance: 25.776
+- total_drone_energy_kwh: 3.280
+- energy: 3.280
+- drone_flight_time: 19.332
+- van_arrival_recovery: 293.904
+- van_waiting_time: 19.332
+- drone_waiting_time: 0.000
+- waiting_time: 19.332
+- endurance_feasible: True
+- battery_feasible: True
+- payload_feasible: True
+  drone_route: 7 -> 8 -> 7
+  drone segments:
+  from | to | distance | travel_time | arrival_time_at_to | service_start | service_finish | time_window | time_window_ok | delivery_load_departure | pickup_load_departure | effective_weight | flight_hours | delivered_at_to | picked_up_at_to | payload_after_service_at_to | energy_increment_kwh | cumulative_energy_kwh
+  7 | 8 | 12.888 | 9.666 | 303.570 | 303.570 | 303.570 | (0.0, 360.0) | True | 18.000 | 0.000 | 23.000 | 0.161 | 18.000 | 12.000 | 12.000 | 1.882 | 1.882
+  8 | 7 | 12.888 | 9.666 | 313.236 |  |  |  |  | 0.000 | 12.000 | 17.000 | 0.161 | 0.000 | 0.000 | 12.000 | 1.398 | 3.280
+  drone customers:
+  customer_id | arrival_time | service_start | service_finish | time_window | time_window_ok
+  8 | 303.570 | 303.570 | 303.570 | (0.0, 360.0) | True
+
+Drone sortie 9:
+- sortie_id: 9
+- drone_id: drone_2
+- launch_van_id: van_0
+- recovery_van_id: van_2
+- launch_node: 7
+- launch_position: 2
+- launch_time: 293.904
+- customers: [13]
+- recovery_node: 4
+- recovery_position: 5
+- recovery_time: 335.830
+- same_node: False
+- same_van_recovery: False
+- cross_van_recovery: True
+- delivery_load_departure: 14.000
+- pickup_load_departure: 0.000
+- effective_weight: 19.000
+- flight_hours: 0.699
+- energy_increment_kwh: 6.442
+- cumulative_energy_kwh: 6.442
+- total_delivery_payload: 14.000
+- total_pickup_payload: 12.000
+- peak_payload: 14.000
+- payload: 14.000
+- total_drone_distance: 55.902
+- total_drone_energy_kwh: 6.442
+- energy: 6.442
+- drone_flight_time: 41.926
+- van_arrival_recovery: 301.958
+- van_waiting_time: 33.873
+- drone_waiting_time: 0.000
+- waiting_time: 33.873
+- endurance_feasible: True
+- battery_feasible: True
+- payload_feasible: True
+  drone_route: 7 -> 13 -> 4
+  drone segments:
+  from | to | distance | travel_time | arrival_time_at_to | service_start | service_finish | time_window | time_window_ok | delivery_load_departure | pickup_load_departure | effective_weight | flight_hours | delivered_at_to | picked_up_at_to | payload_after_service_at_to | energy_increment_kwh | cumulative_energy_kwh
+  7 | 13 | 30.110 | 22.583 | 316.487 | 316.487 | 316.487 | (0.0, 360.0) | True | 14.000 | 0.000 | 19.000 | 0.376 | 14.000 | 12.000 | 12.000 | 3.643 | 3.643
+  13 | 4 | 25.791 | 19.344 | 335.830 |  |  |  |  | 0.000 | 12.000 | 17.000 | 0.322 | 0.000 | 0.000 | 12.000 | 2.798 | 6.442
+  drone customers:
+  customer_id | arrival_time | service_start | service_finish | time_window | time_window_ok
+  13 | 316.487 | 316.487 | 316.487 | (0.0, 360.0) | True
+
+四-补充、实体无人机路径
+physical_drone_0: 3 -> 11 -> 17 -> 7 -> 8 -> 7
+physical_drone_2: 3 -> 9 -> 12 -> 19 -> 5 -> 18 -> 14 -> 18 -> 7 -> 13 -> 4
+physical_drone_4: 3 -> 20 -> 15 -> 21 -> 23 -> 16 -> 24 -> 6 -> 22 -> 6
+warehouse_launch_count per drone:
+physical_drone_0: 1
+physical_drone_2: 1
+physical_drone_4: 1
+warehouse_return_count per drone:
+physical_drone_2: 1
+
+五、客户服务汇总
+customer_id | service_mode | served_by_route_or_sortie_id | arrival_time | service_start | service_finish | time_window | delivery_demand | pickup_demand | unique_service | mode_constraint_ok
+5 | drone | drone_sortie_4 | 266.527 | 266.527 | 266.527 | (0.0, 360.0) | 11.0 | 14.0 | True | True
+6 | van | van_route | 0.000 | 292.352 | 292.352 | (0.0, 360.0) | 5.0 | 7.0 | True | True
+7 | van | van_route | 293.904 | 293.904 | 293.904 | (0.0, 360.0) | 20.0 | 13.0 | True | True
+8 | drone | drone_sortie_8 | 303.570 | 303.570 | 303.570 | (0.0, 360.0) | 18.0 | 12.0 | True | True
+9 | drone | drone_sortie_1 | 239.812 | 239.812 | 239.812 | (0.0, 360.0) | 3.0 | 2.0 | True | True
+10 | van | van_route | 0.000 | 232.855 | 232.855 | (0.0, 360.0) | 10.0 | 1.0 | True | True
+11 | drone | drone_sortie_2 | 230.319 | 230.319 | 230.319 | (0.0, 360.0) | 19.0 | 13.0 | True | True
+12 | drone | drone_sortie_1 | 249.659 | 249.659 | 249.659 | (0.0, 360.0) | 17.0 | 8.0 | True | True
+13 | drone | drone_sortie_9 | 316.487 | 316.487 | 316.487 | (0.0, 360.0) | 14.0 | 12.0 | True | True
+14 | drone | drone_sortie_7 | 277.254 | 277.254 | 277.254 | (0.0, 360.0) | 13.0 | 6.0 | True | True
+15 | drone | drone_sortie_3 | 240.764 | 240.764 | 240.764 | (0.0, 360.0) | 0.0 | 4.0 | True | True
+16 | van | van_route | 0.000 | 276.419 | 276.419 | (0.0, 360.0) | 15.0 | 3.0 | True | True
+17 | drone | drone_sortie_2 | 237.754 | 237.754 | 237.754 | (0.0, 360.0) | 9.0 | 8.0 | True | True
+18 | van | van_route | 262.714 | 262.714 | 262.714 | (0.0, 360.0) | 1.0 | 17.0 | True | True
+19 | van | van_route | 0.000 | 245.012 | 245.012 | (0.0, 360.0) | 5.0 | 8.0 | True | True
+20 | drone | drone_sortie_3 | 231.237 | 231.237 | 231.237 | (0.0, 360.0) | 11.0 | 7.0 | True | True
+21 | drone | drone_sortie_3 | 247.413 | 247.413 | 247.413 | (0.0, 360.0) | 15.0 | 12.0 | True | True
+22 | drone | drone_sortie_5 | 295.170 | 295.170 | 295.170 | (0.0, 360.0) | 10.0 | 20.0 | True | True
+23 | van | van_route | 0.000 | 251.485 | 251.485 | (0.0, 360.0) | 12.0 | 8.0 | True | True
+24 | drone | drone_sortie_6 | 284.325 | 284.325 | 284.325 | (0.0, 360.0) | 18.0 | 12.0 | True | True
+
+六、可行性检查结果
+feasible: True
+violations: []
+time_window_violations: []
+capacity_violations: []
+drone_endurance_violations: []
+order_container_assignment_violations: []
+launch_recovery_violations: []
+physical_drone_violations: []
+
+七、成本拆分
+drone_fixed_cost calculation: used_drones(3) * drone_fixed_cost(169.0) = 507.000
+tractor_trailer_cost: 443.381
+tractor_transport_cost: 277.381
+tractor_fixed_cost: 166.000
+trailer_fixed_cost: 0.000
+van_cost: 283.379
+van_transport_cost: 106.379
+van_fixed_cost: 177.000
+drone_cost: 520.614
+drone_transport_cost: 13.614
+drone_fixed_cost: 507.000
+drone_energy: 36.749
+penalty_cost: 0.000
+total_cost: 1247.374
+waiting_cost_reported: 98.868
+waiting_cost_reported 不进入 total_cost.
+

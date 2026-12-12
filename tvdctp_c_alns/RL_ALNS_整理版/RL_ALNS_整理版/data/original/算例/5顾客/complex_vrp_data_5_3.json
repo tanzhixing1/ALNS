@@ -1,0 +1,165 @@
+{
+  "depot_id": [
+    0
+  ],
+  "trailer_depot_id": [
+    1
+  ],
+  "ports_id": [
+    2
+  ],
+  "hub_id": [
+    3,
+    4
+  ],
+  "customers_id": [
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "nodes": {
+    "0": [
+      1.0,
+      20.0
+    ],
+    "1": [
+      19.0,
+      5.0
+    ],
+    "2": [
+      18.0,
+      7.0
+    ],
+    "3": [
+      40.0,
+      27.0
+    ],
+    "4": [
+      18.0,
+      39.0
+    ],
+    "5": [
+      114.0,
+      122.0
+    ],
+    "6": [
+      104.0,
+      126.0
+    ],
+    "7": [
+      100.0,
+      150.0
+    ],
+    "8": [
+      122.0,
+      126.0
+    ],
+    "9": [
+      133.0,
+      104.0
+    ]
+  },
+  "parameters": {
+    "Tractor": {
+      "unit_transportation_cost": 0.79,
+      "fixed fee": 10.0,
+      "speed": 40.0,
+      "maximum_driving_distance": 100000.0
+    },
+    "Trailer": {
+      "fixed fee": 20.0,
+      "maximum_driving_distance": 100000.0
+    },
+    "Truck": {
+      "unit_transportation_cost": 0.79,
+      "fixed fee": 10.0,
+      "speed": 40.0,
+      "load_capacity": 500.0,
+      "maximum_driving_distance": 100000.0
+    },
+    "Drone": {
+      "unit_transportation_cost": 0.07,
+      "fixed fee": 5.0,
+      "speed": 80.0,
+      "load_capacity": 50.0,
+      "maximum_driving_distance": 100000.0,
+      "battery_capacity": 13.8
+    }
+  },
+  "containers": {
+    "CT_1": {
+      "origin": 4,
+      "orders": [
+        "C_4",
+        "C_1",
+        "C_2",
+        "C_5",
+        "C_3"
+      ],
+      "service_time": 5.0,
+      "weight": 54.0
+    }
+  },
+  "orders": {
+    "delivery": {
+      "C_1": {
+        "id": "C_1",
+        "destination": 5,
+        "weight": 10.0,
+        "time_window": [
+          4.0,
+          105.0
+        ],
+        "service_time": 0.0,
+        "floor": 1
+      },
+      "C_2": {
+        "id": "C_2",
+        "destination": 6,
+        "weight": 6.0,
+        "time_window": [
+          2.0,
+          106.0
+        ],
+        "service_time": 20.0,
+        "floor": 0
+      },
+      "C_3": {
+        "id": "C_3",
+        "destination": 7,
+        "weight": 14.0,
+        "time_window": [
+          0.0,
+          113.0
+        ],
+        "service_time": 7.0,
+        "floor": 0
+      },
+      "C_4": {
+        "id": "C_4",
+        "destination": 8,
+        "weight": 10.0,
+        "time_window": [
+          2.0,
+          106.0
+        ],
+        "service_time": 20.0,
+        "floor": 0
+      },
+      "C_5": {
+        "id": "C_5",
+        "destination": 9,
+        "weight": 14.0,
+        "time_window": [
+          2.0,
+          114.0
+        ],
+        "service_time": 2.0,
+        "floor": 0
+      }
+    },
+    "pickup": {}
+  }
+}
