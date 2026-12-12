@@ -1,0 +1,3793 @@
+{
+  "destination": {
+    "CT_1": 4,
+    "CT_2": 4,
+    "CT_3": 3,
+    "CT_4": 3,
+    "CT_5": 3,
+    "CT_6": 3,
+    "CT_7": 3,
+    "CT_8": 3,
+    "CT_9": 55,
+    "CT_10": 55
+  },
+  "upstream": {
+    "duties": [
+      {
+        "path": [
+          0,
+          1,
+          2,
+          3,
+          1,
+          0
+        ],
+        "km": 2.34597825670306,
+        "trailer_km": 2.279311590036393,
+        "dwell": 4.0,
+        "tasks": [
+          {
+            "box": "CT_3",
+            "load_node": 2,
+            "unload_node": 3,
+            "load_at": 0.9513878188659973,
+            "ready": 10.16896738505459
+          }
+        ],
+        "cost": 30.80665615612875,
+        "end": 11.51896738505459,
+        "tractor": 0,
+        "trailer": 0
+      },
+      {
+        "path": [
+          0,
+          1,
+          2,
+          3,
+          1,
+          0
+        ],
+        "km": 2.34597825670306,
+        "trailer_km": 2.279311590036393,
+        "dwell": 4.0,
+        "tasks": [
+          {
+            "box": "CT_5",
+            "load_node": 2,
+            "unload_node": 3,
+            "load_at": 0.9513878188659973,
+            "ready": 10.16896738505459
+          }
+        ],
+        "cost": 30.80665615612875,
+        "end": 11.51896738505459,
+        "tractor": 1,
+        "trailer": 1
+      },
+      {
+        "path": [
+          0,
+          1,
+          2,
+          3,
+          1,
+          0
+        ],
+        "km": 2.34597825670306,
+        "trailer_km": 2.279311590036393,
+        "dwell": 5.0,
+        "tasks": [
+          {
+            "box": "CT_7",
+            "load_node": 2,
+            "unload_node": 3,
+            "load_at": 0.9513878188659973,
+            "ready": 12.16896738505459
+          }
+        ],
+        "cost": 30.889989489462085,
+        "end": 13.51896738505459,
+        "tractor": 2,
+        "trailer": 2
+      },
+      {
+        "path": [
+          0,
+          1,
+          2,
+          3,
+          1,
+          0
+        ],
+        "km": 2.34597825670306,
+        "trailer_km": 2.279311590036393,
+        "dwell": 5.0,
+        "tasks": [
+          {
+            "box": "CT_8",
+            "load_node": 2,
+            "unload_node": 3,
+            "load_at": 0.9513878188659973,
+            "ready": 12.16896738505459
+          }
+        ],
+        "cost": 30.889989489462085,
+        "end": 13.51896738505459,
+        "tractor": 3,
+        "trailer": 3
+      }
+    ],
+    "local": {
+      "CT_1": 5.0,
+      "CT_2": 4.0,
+      "CT_4": 5.0,
+      "CT_6": 4.0,
+      "CT_9": 4.0,
+      "CT_10": 5.0
+    },
+    "ready": {
+      "CT_1": 5.0,
+      "CT_2": 4.0,
+      "CT_4": 5.0,
+      "CT_6": 4.0,
+      "CT_9": 4.0,
+      "CT_10": 5.0,
+      "CT_3": 10.16896738505459,
+      "CT_5": 10.16896738505459,
+      "CT_7": 12.16896738505459,
+      "CT_8": 12.16896738505459
+    },
+    "total": 123.39329129118167,
+    "time_fee": 1.5
+  },
+  "mode": "layer",
+  "seed": 14,
+  "rounds": 100,
+  "seconds": 23.485785600030795,
+  "initial": 322.82202720779685,
+  "final": {
+    "objective": 307.4257070297971,
+    "transport_cost": 305.9257070297971,
+    "waiting_cost": 1.5,
+    "penalty": 0.0,
+    "feasible": true,
+    "violations": {}
+  },
+  "stats": {
+    "trials": 42,
+    "feasible": 4,
+    "wins": 4,
+    "shortlisted": 0
+  },
+  "actions": {
+    "random+greedy": 0,
+    "random+drone_first": 7,
+    "random+local_greedy": 9,
+    "random+regret2": 11,
+    "cascade+greedy": 6,
+    "cascade+drone_first": 11,
+    "cascade+local_greedy": 9,
+    "cascade+regret2": 4,
+    "worst+greedy": 2,
+    "worst+drone_first": 4,
+    "worst+local_greedy": 9,
+    "worst+regret2": 9,
+    "related+greedy": 8,
+    "related+drone_first": 5,
+    "related+local_greedy": 2,
+    "related+regret2": 4
+  },
+  "arm": "full",
+  "config": {
+    "max_iter": 100,
+    "remove_ratio": 0.05,
+    "init_temp": 17.78260582709609,
+    "cooling": 0.9701933262266491,
+    "seed": 14,
+    "reaction_factor": 0.2,
+    "segment_length": 50,
+    "max_no_improve": 0,
+    "time_limit": 0.0
+  },
+  "initial_fleet": [
+    4,
+    7
+  ],
+  "initial_routes": [
+    {
+      "type": "truck",
+      "id": 0,
+      "path": [
+        55,
+        18,
+        8,
+        55
+      ]
+    },
+    {
+      "type": "drone",
+      "id": 0,
+      "path": [
+        55,
+        53,
+        47,
+        21,
+        41,
+        34,
+        24,
+        55
+      ],
+      "carrier": 0,
+      "launch_node": 55,
+      "recover_node": 55
+    },
+    {
+      "type": "truck",
+      "id": 1,
+      "path": [
+        3,
+        19,
+        17,
+        54,
+        46,
+        33,
+        48,
+        52,
+        3
+      ]
+    },
+    {
+      "type": "drone",
+      "id": 1,
+      "path": [
+        3,
+        23,
+        38,
+        7,
+        31,
+        3
+      ],
+      "carrier": 1,
+      "launch_node": 3,
+      "recover_node": 3
+    },
+    {
+      "type": "drone",
+      "id": 2,
+      "path": [
+        55,
+        12,
+        6,
+        11,
+        55
+      ],
+      "carrier": 0,
+      "launch_node": 55,
+      "recover_node": 55
+    },
+    {
+      "type": "truck",
+      "id": 2,
+      "path": [
+        4,
+        50,
+        32,
+        25,
+        49,
+        5,
+        37,
+        39,
+        30,
+        29,
+        4
+      ]
+    },
+    {
+      "type": "drone",
+      "id": 3,
+      "path": [
+        4,
+        51,
+        9,
+        40,
+        43,
+        27,
+        4
+      ],
+      "carrier": 2,
+      "launch_node": 4,
+      "recover_node": 4
+    },
+    {
+      "type": "drone",
+      "id": 4,
+      "path": [
+        3,
+        28,
+        13,
+        16,
+        36,
+        10,
+        3
+      ],
+      "carrier": 1,
+      "launch_node": 3,
+      "recover_node": 3
+    },
+    {
+      "type": "truck",
+      "id": 3,
+      "path": [
+        3,
+        45,
+        44,
+        42,
+        26,
+        3
+      ]
+    },
+    {
+      "type": "drone",
+      "id": 5,
+      "path": [
+        3,
+        14,
+        20,
+        15,
+        35,
+        3
+      ],
+      "carrier": 3,
+      "launch_node": 3,
+      "recover_node": 3
+    },
+    {
+      "type": "drone",
+      "id": 6,
+      "path": [
+        3,
+        22,
+        3
+      ],
+      "carrier": 3,
+      "launch_node": 3,
+      "recover_node": 3
+    }
+  ],
+  "history": [
+    {
+      "before": [
+        4,
+        7
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        5,
+        9
+      ],
+      "iteration": 1,
+      "action": "random+local_greedy",
+      "state": "0,0,0,1",
+      "removed": 5,
+      "candidate_objective": 364.5971357659303,
+      "current_objective": 322.82202720779685,
+      "best_objective": 322.82202720779685,
+      "best_feasible_objective": 322.82202720779685,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 17.25256549636775,
+      "no_improve": 1,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        7
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        7
+      ],
+      "iteration": 2,
+      "action": "cascade+local_greedy",
+      "state": "0,0,0,1",
+      "removed": 2,
+      "candidate_objective": 322.76082787366465,
+      "current_objective": 322.76082787366465,
+      "best_objective": 322.76082787366465,
+      "best_feasible_objective": 322.76082787366465,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 16.73832390486415,
+      "no_improve": 0,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        7
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        5,
+        7
+      ],
+      "iteration": 3,
+      "action": "random+regret2",
+      "state": "0,0,0,1",
+      "removed": 11,
+      "candidate_objective": 357.98768396645164,
+      "current_objective": 322.76082787366465,
+      "best_objective": 322.76082787366465,
+      "best_feasible_objective": 322.76082787366465,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 16.239410144719184,
+      "no_improve": 1,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        7
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        7
+      ],
+      "iteration": 4,
+      "action": "worst+local_greedy",
+      "state": "0,0,0,1",
+      "removed": 5,
+      "candidate_objective": 322.5399932834807,
+      "current_objective": 322.5399932834807,
+      "best_objective": 322.5399932834807,
+      "best_feasible_objective": 322.5399932834807,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 15.755367344263894,
+      "no_improve": 0,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        7
+      ],
+      "eligible": true,
+      "bundle": false,
+      "candidate": [
+        4,
+        6
+      ],
+      "iteration": 5,
+      "action": "random+drone_first",
+      "state": "0,0,0,1",
+      "removed": 3,
+      "candidate_objective": 315.142278711113,
+      "current_objective": 315.142278711113,
+      "best_objective": 315.142278711113,
+      "best_feasible_objective": 315.142278711113,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 15.285752249654115,
+      "no_improve": 0,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        6
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        6
+      ],
+      "iteration": 6,
+      "action": "random+regret2",
+      "state": "0,0,0,1",
+      "removed": 2,
+      "candidate_objective": 315.142278711113,
+      "current_objective": 315.142278711113,
+      "best_objective": 315.142278711113,
+      "best_feasible_objective": 315.142278711113,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 14.83013481896841,
+      "no_improve": 1,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        6
+      ],
+      "eligible": true,
+      "bundle": false,
+      "candidate": [
+        5,
+        7
+      ],
+      "iteration": 7,
+      "action": "related+drone_first",
+      "state": "0,0,0,1",
+      "removed": 6,
+      "candidate_objective": 350.4597098831955,
+      "current_objective": 315.142278711113,
+      "best_objective": 315.142278711113,
+      "best_feasible_objective": 315.142278711113,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 14.388097828404607,
+      "no_improve": 2,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        6
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        5
+      ],
+      "iteration": 8,
+      "action": "worst+regret2",
+      "state": "0,0,0,1",
+      "removed": 4,
+      "candidate_objective": 309.9301940545673,
+      "current_objective": 309.9301940545673,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 13.959236490214293,
+      "no_improve": 0,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        5,
+        6
+      ],
+      "iteration": 9,
+      "action": "worst+local_greedy",
+      "state": "0,0,0,1",
+      "removed": 8,
+      "candidate_objective": 346.90042880800934,
+      "current_objective": 309.9301940545673,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 13.54315808202542,
+      "no_improve": 1,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": true,
+      "bundle": true,
+      "candidate": [
+        5,
+        7
+      ],
+      "iteration": 10,
+      "action": "worst+drone_first",
+      "state": "0,0,0,1",
+      "removed": 8,
+      "candidate_objective": 350.4237262614615,
+      "current_objective": 309.9301940545673,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 13.139481587213567,
+      "no_improve": 2,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        5,
+        5
+      ],
+      "iteration": 11,
+      "action": "cascade+greedy",
+      "state": "0,0,0,1",
+      "removed": 3,
+      "candidate_objective": 339.0995657048488,
+      "current_objective": 309.9301940545673,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 12.747837345992542,
+      "no_improve": 3,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        5
+      ],
+      "iteration": 12,
+      "action": "random+local_greedy",
+      "state": "0,0,0,1",
+      "removed": 4,
+      "candidate_objective": 309.98765077420217,
+      "current_objective": 309.98765077420217,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 12.367866716904803,
+      "no_improve": 4,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": true,
+      "bundle": true,
+      "candidate": [
+        4,
+        7
+      ],
+      "iteration": 13,
+      "action": "cascade+drone_first",
+      "state": "0,0,0,1",
+      "removed": 12,
+      "candidate_objective": 322.6089011929155,
+      "current_objective": 309.98765077420217,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 11.999221748401737,
+      "no_improve": 5,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": true,
+      "bundle": false,
+      "candidate": [
+        4,
+        7
+      ],
+      "iteration": 14,
+      "action": "random+drone_first",
+      "state": "0,0,0,1",
+      "removed": 2,
+      "candidate_objective": 322.80905616986706,
+      "current_objective": 309.98765077420217,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 11.64156486021303,
+      "no_improve": 6,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        5
+      ],
+      "iteration": 15,
+      "action": "related+greedy",
+      "state": "0,0,0,1",
+      "removed": 2,
+      "candidate_objective": 310.1030214493147,
+      "current_objective": 310.1030214493147,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 11.294568534213356,
+      "no_improve": 7,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": true,
+      "bundle": false,
+      "candidate": [
+        4,
+        6
+      ],
+      "iteration": 16,
+      "action": "cascade+drone_first",
+      "state": "0,0,0,1",
+      "removed": 2,
+      "candidate_objective": 316.7129051218094,
+      "current_objective": 310.1030214493147,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 10.957915014503305,
+      "no_improve": 8,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": true,
+      "bundle": true,
+      "candidate": [
+        6,
+        9
+      ],
+      "iteration": 17,
+      "action": "cascade+drone_first",
+      "state": "0,0,0,1",
+      "removed": 12,
+      "candidate_objective": 387.3921149699962,
+      "current_objective": 310.1030214493147,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 10.631296016429902,
+      "no_improve": 9,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": true,
+      "bundle": true,
+      "candidate": [
+        5,
+        8
+      ],
+      "iteration": 18,
+      "action": "cascade+drone_first",
+      "state": "0,0,0,1",
+      "removed": 10,
+      "candidate_objective": 349.9165044247147,
+      "current_objective": 310.1030214493147,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 10.31441244428025,
+      "no_improve": 10,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": true,
+      "bundle": false,
+      "candidate": [
+        4,
+        6
+      ],
+      "iteration": 19,
+      "action": "cascade+drone_first",
+      "state": "0,0,0,1",
+      "removed": 2,
+      "candidate_objective": 316.79751017997694,
+      "current_objective": 316.79751017997694,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 10.006974117389799,
+      "no_improve": 11,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        6
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        5,
+        6
+      ],
+      "iteration": 20,
+      "action": "cascade+regret2",
+      "state": "0,0,1,1",
+      "removed": 2,
+      "candidate_objective": 353.88102125062437,
+      "current_objective": 316.79751017997694,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 9.708699504414396,
+      "no_improve": 12,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        6
+      ],
+      "eligible": true,
+      "bundle": true,
+      "candidate": [
+        4,
+        7
+      ],
+      "iteration": 21,
+      "action": "related+drone_first",
+      "state": "1,0,1,1",
+      "removed": 7,
+      "candidate_objective": 322.8638293545787,
+      "current_objective": 322.8638293545787,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 9.419315465522823,
+      "no_improve": 13,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        7
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        7
+      ],
+      "iteration": 22,
+      "action": "related+regret2",
+      "state": "1,0,1,1",
+      "removed": 2,
+      "candidate_objective": 322.8638293545787,
+      "current_objective": 322.8638293545787,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 9.138557002273705,
+      "no_improve": 14,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        7
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        6,
+        8
+      ],
+      "iteration": 23,
+      "action": "random+regret2",
+      "state": "1,0,1,1",
+      "removed": 9,
+      "candidate_objective": 395.7889291575664,
+      "current_objective": 322.8638293545787,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 8.866167014947761,
+      "no_improve": 15,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        7
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        7
+      ],
+      "iteration": 24,
+      "action": "worst+regret2",
+      "state": "1,0,1,1",
+      "removed": 5,
+      "candidate_objective": 323.19600217079994,
+      "current_objective": 323.19600217079994,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 8.601896067113168,
+      "no_improve": 16,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        7
+      ],
+      "eligible": true,
+      "bundle": true,
+      "candidate": [
+        6,
+        8
+      ],
+      "iteration": 25,
+      "action": "related+drone_first",
+      "state": "1,0,1,1",
+      "removed": 11,
+      "candidate_objective": 387.4090592369698,
+      "current_objective": 323.19600217079994,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 8.345502157208456,
+      "no_improve": 17,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        7
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        7
+      ],
+      "iteration": 26,
+      "action": "worst+regret2",
+      "state": "1,0,1,1",
+      "removed": 5,
+      "candidate_objective": 322.8448065242874,
+      "current_objective": 322.8448065242874,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 8.096750496933748,
+      "no_improve": 18,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        7
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        7
+      ],
+      "iteration": 27,
+      "action": "random+local_greedy",
+      "state": "1,0,1,1",
+      "removed": 2,
+      "candidate_objective": 322.7490457733252,
+      "current_objective": 322.7490457733252,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 7.855413296247427,
+      "no_improve": 19,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        7
+      ],
+      "eligible": true,
+      "bundle": true,
+      "candidate": [
+        5,
+        7
+      ],
+      "iteration": 28,
+      "action": "random+drone_first",
+      "state": "1,0,1,1",
+      "removed": 8,
+      "candidate_objective": 351.3306204670257,
+      "current_objective": 322.7490457733252,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 7.621269554771337,
+      "no_improve": 20,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        7
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        7
+      ],
+      "iteration": 29,
+      "action": "cascade+regret2",
+      "state": "1,0,1,1",
+      "removed": 18,
+      "candidate_objective": 320.6005959677681,
+      "current_objective": 320.6005959677681,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 7.394104859413496,
+      "no_improve": 21,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        7
+      ],
+      "eligible": true,
+      "bundle": true,
+      "candidate": [
+        5,
+        8
+      ],
+      "iteration": 30,
+      "action": "worst+drone_first",
+      "state": "1,0,1,1",
+      "removed": 8,
+      "candidate_objective": 355.6741863957384,
+      "current_objective": 320.6005959677681,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 7.1737111880230096,
+      "no_improve": 22,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        7
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        6
+      ],
+      "iteration": 31,
+      "action": "random+regret2",
+      "state": "1,0,1,1",
+      "removed": 3,
+      "candidate_objective": 314.19756458152665,
+      "current_objective": 314.19756458152665,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 6.95988671889737,
+      "no_improve": 23,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        6
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        6
+      ],
+      "iteration": 32,
+      "action": "random+regret2",
+      "state": "1,0,1,1",
+      "removed": 3,
+      "candidate_objective": 314.2131774673199,
+      "current_objective": 314.2131774673199,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 6.752435645967719,
+      "no_improve": 24,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        6
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        6
+      ],
+      "iteration": 33,
+      "action": "random+regret2",
+      "state": "1,0,1,1",
+      "removed": 3,
+      "candidate_objective": 314.45413346717567,
+      "current_objective": 314.45413346717567,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 6.551167999492813,
+      "no_improve": 25,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        6
+      ],
+      "eligible": true,
+      "bundle": false,
+      "candidate": [
+        4,
+        7
+      ],
+      "iteration": 34,
+      "action": "cascade+drone_first",
+      "state": "1,0,1,1",
+      "removed": 2,
+      "candidate_objective": 320.8113724150511,
+      "current_objective": 320.8113724150511,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 6.355899472097516,
+      "no_improve": 26,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        7
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        7
+      ],
+      "iteration": 35,
+      "action": "random+local_greedy",
+      "state": "1,0,1,1",
+      "removed": 3,
+      "candidate_objective": 320.5914689639277,
+      "current_objective": 320.5914689639277,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 6.166451249996492,
+      "no_improve": 27,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        7
+      ],
+      "eligible": true,
+      "bundle": true,
+      "candidate": [
+        4,
+        8
+      ],
+      "iteration": 36,
+      "action": "worst+drone_first",
+      "state": "1,0,1,1",
+      "removed": 8,
+      "candidate_objective": 326.25369144910115,
+      "current_objective": 320.5914689639277,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 5.982649849248575,
+      "no_improve": 28,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        7
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        7
+      ],
+      "iteration": 37,
+      "action": "cascade+greedy",
+      "state": "1,0,1,1",
+      "removed": 2,
+      "candidate_objective": 320.33269621069707,
+      "current_objective": 320.33269621069707,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 5.804326956891836,
+      "no_improve": 29,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        7
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        6
+      ],
+      "iteration": 38,
+      "action": "related+local_greedy",
+      "state": "1,0,1,1",
+      "removed": 4,
+      "candidate_objective": 314.21764788490765,
+      "current_objective": 314.21764788490765,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 5.631319276813894,
+      "no_improve": 30,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        6
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        6
+      ],
+      "iteration": 39,
+      "action": "related+regret2",
+      "state": "1,0,1,1",
+      "removed": 3,
+      "candidate_objective": 313.94646942257054,
+      "current_objective": 313.94646942257054,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 5.46346838021632,
+      "no_improve": 31,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        6
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        5,
+        5
+      ],
+      "iteration": 40,
+      "action": "random+regret2",
+      "state": "1,0,1,1",
+      "removed": 5,
+      "candidate_objective": 336.6750798281248,
+      "current_objective": 313.94646942257054,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 5.300620560536195,
+      "no_improve": 32,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        6
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        6
+      ],
+      "iteration": 41,
+      "action": "cascade+local_greedy",
+      "state": "2,0,1,1",
+      "removed": 7,
+      "candidate_objective": 316.5623911597519,
+      "current_objective": 316.5623911597519,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 5.142626692691976,
+      "no_improve": 33,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        6
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        5,
+        6
+      ],
+      "iteration": 42,
+      "action": "worst+local_greedy",
+      "state": "2,0,1,1",
+      "removed": 8,
+      "candidate_objective": 345.98125011030237,
+      "current_objective": 316.5623911597519,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 4.98934209652478,
+      "no_improve": 34,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        6
+      ],
+      "eligible": true,
+      "bundle": true,
+      "candidate": [
+        5,
+        9
+      ],
+      "iteration": 43,
+      "action": "worst+drone_first",
+      "state": "2,1,1,1",
+      "removed": 8,
+      "candidate_objective": 364.42535016040483,
+      "current_objective": 316.5623911597519,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 4.84062640431002,
+      "no_improve": 35,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        6
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        6
+      ],
+      "iteration": 44,
+      "action": "cascade+local_greedy",
+      "state": "2,1,1,1",
+      "removed": 2,
+      "candidate_objective": 316.3476104838967,
+      "current_objective": 316.3476104838967,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 4.696343432218082,
+      "no_improve": 36,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        6
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        6
+      ],
+      "iteration": 45,
+      "action": "worst+regret2",
+      "state": "2,1,1,1",
+      "removed": 8,
+      "candidate_objective": 317.2421239051063,
+      "current_objective": 317.2421239051063,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 4.556361055606339,
+      "no_improve": 37,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        6
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        6
+      ],
+      "iteration": 46,
+      "action": "related+greedy",
+      "state": "2,1,1,1",
+      "removed": 3,
+      "candidate_objective": 316.44610628216356,
+      "current_objective": 316.44610628216356,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 4.42055108802828,
+      "no_improve": 38,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        6
+      ],
+      "eligible": true,
+      "bundle": true,
+      "candidate": [
+        6,
+        9
+      ],
+      "iteration": 47,
+      "action": "cascade+drone_first",
+      "state": "2,1,1,1",
+      "removed": 16,
+      "candidate_objective": 387.29205718622825,
+      "current_objective": 316.44610628216356,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 4.28878916384899,
+      "no_improve": 39,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        6
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        6
+      ],
+      "iteration": 48,
+      "action": "related+regret2",
+      "state": "2,1,1,1",
+      "removed": 2,
+      "candidate_objective": 316.4458249877895,
+      "current_objective": 316.4458249877895,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 4.16095462435946,
+      "no_improve": 40,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        6
+      ],
+      "eligible": true,
+      "bundle": false,
+      "candidate": [
+        4,
+        7
+      ],
+      "iteration": 49,
+      "action": "related+drone_first",
+      "state": "2,1,1,1",
+      "removed": 2,
+      "candidate_objective": 322.9283043932584,
+      "current_objective": 316.4458249877895,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 4.036930407285462,
+      "no_improve": 41,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        6
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        5
+      ],
+      "iteration": 50,
+      "action": "cascade+local_greedy",
+      "state": "2,1,1,1",
+      "removed": 16,
+      "candidate_objective": 310.2691564595078,
+      "current_objective": 310.2691564595078,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 3.916602939589784,
+      "no_improve": 42,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        6
+      ],
+      "iteration": 51,
+      "action": "related+greedy",
+      "state": "2,1,0,1",
+      "removed": 9,
+      "candidate_objective": 316.78864637648854,
+      "current_objective": 310.2691564595078,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 3.799862033469684,
+      "no_improve": 43,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": true,
+      "bundle": false,
+      "candidate": [
+        4,
+        7
+      ],
+      "iteration": 52,
+      "action": "random+drone_first",
+      "state": "2,1,0,1",
+      "removed": 2,
+      "candidate_objective": 323.22097360688804,
+      "current_objective": 310.2691564595078,
+      "best_objective": 309.9301940545673,
+      "best_feasible_objective": 309.9301940545673,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 3.6866007854543112,
+      "no_improve": 44,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        5
+      ],
+      "iteration": 53,
+      "action": "worst+local_greedy",
+      "state": "2,1,0,1",
+      "removed": 6,
+      "candidate_objective": 309.69817144273526,
+      "current_objective": 309.69817144273526,
+      "best_objective": 309.69817144273526,
+      "best_feasible_objective": 309.69817144273526,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 3.5767154785096955,
+      "no_improve": 0,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        5,
+        6
+      ],
+      "iteration": 54,
+      "action": "worst+local_greedy",
+      "state": "2,0,0,1",
+      "removed": 5,
+      "candidate_objective": 346.23712101959546,
+      "current_objective": 309.69817144273526,
+      "best_objective": 309.69817144273526,
+      "best_feasible_objective": 309.69817144273526,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 3.4701054870616623,
+      "no_improve": 1,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": true,
+      "bundle": false,
+      "candidate": [
+        4,
+        6
+      ],
+      "iteration": 55,
+      "action": "random+drone_first",
+      "state": "2,0,0,1",
+      "removed": 2,
+      "candidate_objective": 316.12124177876944,
+      "current_objective": 309.69817144273526,
+      "best_objective": 309.69817144273526,
+      "best_feasible_objective": 309.69817144273526,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 3.3666731848497005,
+      "no_improve": 2,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        5,
+        6
+      ],
+      "iteration": 56,
+      "action": "worst+local_greedy",
+      "state": "2,0,0,1",
+      "removed": 5,
+      "candidate_objective": 346.23712101959546,
+      "current_objective": 309.69817144273526,
+      "best_objective": 309.69817144273526,
+      "best_feasible_objective": 309.69817144273526,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 3.2663238555273972,
+      "no_improve": 3,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        5
+      ],
+      "iteration": 57,
+      "action": "random+regret2",
+      "state": "2,0,0,1",
+      "removed": 2,
+      "candidate_objective": 309.69817144273526,
+      "current_objective": 309.69817144273526,
+      "best_objective": 309.69817144273526,
+      "best_feasible_objective": 309.69817144273526,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 3.1689656059275784,
+      "no_improve": 4,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        5
+      ],
+      "iteration": 58,
+      "action": "cascade+local_greedy",
+      "state": "2,0,0,1",
+      "removed": 2,
+      "candidate_objective": 309.6652562212858,
+      "current_objective": 309.6652562212858,
+      "best_objective": 309.6652562212858,
+      "best_feasible_objective": 309.6652562212858,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 3.074509281912726,
+      "no_improve": 0,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        5,
+        7
+      ],
+      "iteration": 59,
+      "action": "related+local_greedy",
+      "state": "2,0,0,1",
+      "removed": 6,
+      "candidate_objective": 358.4786034763481,
+      "current_objective": 309.6652562212858,
+      "best_objective": 309.6652562212858,
+      "best_feasible_objective": 309.6652562212858,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 2.982868386733614,
+      "no_improve": 1,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": true,
+      "bundle": false,
+      "candidate": [
+        5,
+        7
+      ],
+      "iteration": 60,
+      "action": "cascade+drone_first",
+      "state": "2,0,0,1",
+      "removed": 2,
+      "candidate_objective": 351.6383937728316,
+      "current_objective": 309.6652562212858,
+      "best_objective": 309.6652562212858,
+      "best_feasible_objective": 309.6652562212858,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 2.8939590018214036,
+      "no_improve": 2,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        5
+      ],
+      "iteration": 61,
+      "action": "worst+regret2",
+      "state": "3,0,0,1",
+      "removed": 5,
+      "candidate_objective": 309.6785383463127,
+      "current_objective": 309.6785383463127,
+      "best_objective": 309.6652562212858,
+      "best_feasible_objective": 309.6652562212858,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 2.807699709940661,
+      "no_improve": 3,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": true,
+      "bundle": false,
+      "candidate": [
+        5,
+        6
+      ],
+      "iteration": 62,
+      "action": "cascade+drone_first",
+      "state": "3,0,0,1",
+      "removed": 2,
+      "candidate_objective": 345.50554606229235,
+      "current_objective": 309.6785383463127,
+      "best_objective": 309.6652562212858,
+      "best_feasible_objective": 309.6652562212858,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 2.724011520632928,
+      "no_improve": 4,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        5
+      ],
+      "iteration": 63,
+      "action": "worst+regret2",
+      "state": "3,0,0,1",
+      "removed": 5,
+      "candidate_objective": 309.56384883140595,
+      "current_objective": 309.56384883140595,
+      "best_objective": 309.56384883140595,
+      "best_feasible_objective": 309.56384883140595,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 2.642817797882573,
+      "no_improve": 0,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        5,
+        6
+      ],
+      "iteration": 64,
+      "action": "worst+local_greedy",
+      "state": "3,0,0,1",
+      "removed": 5,
+      "candidate_objective": 345.5698543918956,
+      "current_objective": 309.56384883140595,
+      "best_objective": 309.56384883140595,
+      "best_feasible_objective": 309.56384883140595,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 2.564044189938681,
+      "no_improve": 1,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        5,
+        6
+      ],
+      "iteration": 65,
+      "action": "random+regret2",
+      "state": "3,0,0,1",
+      "removed": 6,
+      "candidate_objective": 354.4048974159183,
+      "current_objective": 309.56384883140595,
+      "best_objective": 309.56384883140595,
+      "best_feasible_objective": 309.56384883140595,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 2.4876185612287234,
+      "no_improve": 2,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        6
+      ],
+      "iteration": 66,
+      "action": "random+local_greedy",
+      "state": "3,0,0,1",
+      "removed": 2,
+      "candidate_objective": 316.4883195050463,
+      "current_objective": 309.56384883140595,
+      "best_objective": 309.56384883140595,
+      "best_feasible_objective": 309.56384883140595,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 2.4134709263016463,
+      "no_improve": 3,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        5,
+        7
+      ],
+      "iteration": 67,
+      "action": "random+local_greedy",
+      "state": "3,0,0,1",
+      "removed": 6,
+      "candidate_objective": 352.36064575663823,
+      "current_objective": 309.56384883140595,
+      "best_objective": 309.56384883140595,
+      "best_feasible_objective": 309.56384883140595,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 2.3415333857399063,
+      "no_improve": 4,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        5
+      ],
+      "iteration": 68,
+      "action": "worst+regret2",
+      "state": "3,0,0,1",
+      "removed": 5,
+      "candidate_objective": 309.5749962722708,
+      "current_objective": 309.5749962722708,
+      "best_objective": 309.56384883140595,
+      "best_feasible_objective": 309.56384883140595,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 2.2717400639817473,
+      "no_improve": 5,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        5
+      ],
+      "iteration": 69,
+      "action": "cascade+local_greedy",
+      "state": "3,0,0,1",
+      "removed": 6,
+      "candidate_objective": 311.1641731285826,
+      "current_objective": 309.5749962722708,
+      "best_objective": 309.56384883140595,
+      "best_feasible_objective": 309.56384883140595,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 2.204027048996792,
+      "no_improve": 6,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        5
+      ],
+      "iteration": 70,
+      "action": "random+local_greedy",
+      "state": "3,0,0,1",
+      "removed": 2,
+      "candidate_objective": 309.5749962722708,
+      "current_objective": 309.5749962722708,
+      "best_objective": 309.56384883140595,
+      "best_feasible_objective": 309.56384883140595,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 2.138332333759703,
+      "no_improve": 7,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        5
+      ],
+      "iteration": 71,
+      "action": "cascade+greedy",
+      "state": "3,0,0,1",
+      "removed": 13,
+      "candidate_objective": 309.484181752439,
+      "current_objective": 309.484181752439,
+      "best_objective": 309.484181752439,
+      "best_feasible_objective": 309.484181752439,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 2.0745957594683198,
+      "no_improve": 0,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        5
+      ],
+      "iteration": 72,
+      "action": "worst+local_greedy",
+      "state": "3,0,0,1",
+      "removed": 6,
+      "candidate_objective": 308.77893447141366,
+      "current_objective": 308.77893447141366,
+      "best_objective": 308.77893447141366,
+      "best_feasible_objective": 308.77893447141366,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 2.0127589604542706,
+      "no_improve": 0,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        5
+      ],
+      "iteration": 73,
+      "action": "related+greedy",
+      "state": "3,0,0,1",
+      "removed": 2,
+      "candidate_objective": 308.60978438657344,
+      "current_objective": 308.60978438657344,
+      "best_objective": 308.60978438657344,
+      "best_feasible_objective": 308.60978438657344,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 1.9527653107356213,
+      "no_improve": 0,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        5
+      ],
+      "iteration": 74,
+      "action": "related+greedy",
+      "state": "3,0,0,1",
+      "removed": 2,
+      "candidate_objective": 308.6053206716165,
+      "current_objective": 308.6053206716165,
+      "best_objective": 308.6053206716165,
+      "best_feasible_objective": 308.6053206716165,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 1.8945598721626085,
+      "no_improve": 0,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        5
+      ],
+      "iteration": 75,
+      "action": "worst+greedy",
+      "state": "3,0,0,1",
+      "removed": 6,
+      "candidate_objective": 308.8453129499535,
+      "current_objective": 308.8453129499535,
+      "best_objective": 308.6053206716165,
+      "best_feasible_objective": 308.6053206716165,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 1.8380893441089763,
+      "no_improve": 1,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        5
+      ],
+      "iteration": 76,
+      "action": "cascade+greedy",
+      "state": "3,0,0,1",
+      "removed": 5,
+      "candidate_objective": 308.65743958665905,
+      "current_objective": 308.65743958665905,
+      "best_objective": 308.6053206716165,
+      "best_feasible_objective": 308.6053206716165,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 1.7833020146628475,
+      "no_improve": 2,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        5
+      ],
+      "iteration": 77,
+      "action": "random+local_greedy",
+      "state": "3,0,0,1",
+      "removed": 3,
+      "candidate_objective": 308.65743958665905,
+      "current_objective": 308.65743958665905,
+      "best_objective": 308.6053206716165,
+      "best_feasible_objective": 308.6053206716165,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 1.7301477132724326,
+      "no_improve": 3,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        5
+      ],
+      "iteration": 78,
+      "action": "random+regret2",
+      "state": "3,0,0,1",
+      "removed": 5,
+      "candidate_objective": 309.67611722262336,
+      "current_objective": 308.65743958665905,
+      "best_objective": 308.6053206716165,
+      "best_feasible_objective": 308.6053206716165,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 1.678577764803212,
+      "no_improve": 4,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        5,
+        5
+      ],
+      "iteration": 79,
+      "action": "related+greedy",
+      "state": "3,0,0,1",
+      "removed": 9,
+      "candidate_objective": 337.27068607794524,
+      "current_objective": 308.65743958665905,
+      "best_objective": 308.6053206716165,
+      "best_feasible_objective": 308.6053206716165,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 1.6285449449645222,
+      "no_improve": 5,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        5
+      ],
+      "iteration": 80,
+      "action": "cascade+local_greedy",
+      "state": "3,0,0,1",
+      "removed": 2,
+      "candidate_objective": 308.65547523217685,
+      "current_objective": 308.65547523217685,
+      "best_objective": 308.6053206716165,
+      "best_feasible_objective": 308.6053206716165,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 1.580003437064725,
+      "no_improve": 6,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": true,
+      "bundle": false,
+      "candidate": [
+        4,
+        6
+      ],
+      "iteration": 81,
+      "action": "related+drone_first",
+      "state": "4,0,0,1",
+      "removed": 2,
+      "candidate_objective": 315.2837051260723,
+      "current_objective": 308.65547523217685,
+      "best_objective": 308.6053206716165,
+      "best_feasible_objective": 308.6053206716165,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 1.5329087900553635,
+      "no_improve": 7,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        5
+      ],
+      "iteration": 82,
+      "action": "cascade+regret2",
+      "state": "4,0,0,1",
+      "removed": 2,
+      "candidate_objective": 308.5053499275281,
+      "current_objective": 308.5053499275281,
+      "best_objective": 308.5053499275281,
+      "best_feasible_objective": 308.5053499275281,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 1.4872178778258813,
+      "no_improve": 0,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        5
+      ],
+      "iteration": 83,
+      "action": "worst+local_greedy",
+      "state": "4,0,0,1",
+      "removed": 5,
+      "candidate_objective": 308.5075160374341,
+      "current_objective": 308.5075160374341,
+      "best_objective": 308.5053499275281,
+      "best_feasible_objective": 308.5053499275281,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 1.44288885971163,
+      "no_improve": 1,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": true,
+      "bundle": false,
+      "candidate": [
+        5,
+        6
+      ],
+      "iteration": 84,
+      "action": "cascade+drone_first",
+      "state": "4,0,0,1",
+      "removed": 5,
+      "candidate_objective": 343.7821003788853,
+      "current_objective": 308.5075160374341,
+      "best_objective": 308.5053499275281,
+      "best_feasible_objective": 308.5053499275281,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 1.3998811421790032,
+      "no_improve": 2,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        5
+      ],
+      "iteration": 85,
+      "action": "worst+regret2",
+      "state": "4,0,0,1",
+      "removed": 5,
+      "candidate_objective": 309.52402756349244,
+      "current_objective": 309.52402756349244,
+      "best_objective": 308.5053499275281,
+      "best_feasible_objective": 308.5053499275281,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 1.3581553416526078,
+      "no_improve": 3,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        5
+      ],
+      "iteration": 86,
+      "action": "cascade+greedy",
+      "state": "4,0,0,1",
+      "removed": 2,
+      "candidate_objective": 309.52402756349244,
+      "current_objective": 309.52402756349244,
+      "best_objective": 308.5053499275281,
+      "best_feasible_objective": 308.5053499275281,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 1.3176732484504345,
+      "no_improve": 4,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        5
+      ],
+      "iteration": 87,
+      "action": "cascade+local_greedy",
+      "state": "4,0,0,1",
+      "removed": 13,
+      "candidate_objective": 309.4961051285743,
+      "current_objective": 309.4961051285743,
+      "best_objective": 308.5053499275281,
+      "best_feasible_objective": 308.5053499275281,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 1.2783977917940008,
+      "no_improve": 5,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        5,
+        5
+      ],
+      "iteration": 88,
+      "action": "cascade+regret2",
+      "state": "4,0,0,1",
+      "removed": 17,
+      "candidate_objective": 347.3565506325748,
+      "current_objective": 309.4961051285743,
+      "best_objective": 308.5053499275281,
+      "best_feasible_objective": 308.5053499275281,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 1.240293005861425,
+      "no_improve": 6,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": true,
+      "bundle": true,
+      "candidate": [
+        5,
+        8
+      ],
+      "iteration": 89,
+      "action": "cascade+drone_first",
+      "state": "4,0,0,1",
+      "removed": 17,
+      "candidate_objective": 349.4711753933123,
+      "current_objective": 309.4961051285743,
+      "best_objective": 308.5053499275281,
+      "best_feasible_objective": 308.5053499275281,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 1.2033239968523448,
+      "no_improve": 7,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        5
+      ],
+      "iteration": 90,
+      "action": "cascade+local_greedy",
+      "state": "4,0,0,1",
+      "removed": 12,
+      "candidate_objective": 309.4961051285743,
+      "current_objective": 309.4961051285743,
+      "best_objective": 308.5053499275281,
+      "best_feasible_objective": 308.5053499275281,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 1.1674569110345223,
+      "no_improve": 8,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        5,
+        7
+      ],
+      "iteration": 91,
+      "action": "cascade+greedy",
+      "state": "4,0,0,1",
+      "removed": 16,
+      "candidate_objective": 351.0140278693313,
+      "current_objective": 309.4961051285743,
+      "best_objective": 308.5053499275281,
+      "best_feasible_objective": 308.5053499275281,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 1.1326589037428725,
+      "no_improve": 9,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        5,
+        6
+      ],
+      "iteration": 92,
+      "action": "random+regret2",
+      "state": "4,0,0,1",
+      "removed": 3,
+      "candidate_objective": 344.9997658093547,
+      "current_objective": 309.4961051285743,
+      "best_objective": 308.5053499275281,
+      "best_feasible_objective": 308.5053499275281,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 1.0988981093025274,
+      "no_improve": 10,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        5
+      ],
+      "iteration": 93,
+      "action": "worst+regret2",
+      "state": "4,0,0,1",
+      "removed": 7,
+      "candidate_objective": 309.7391390653319,
+      "current_objective": 309.7391390653319,
+      "best_objective": 308.5053499275281,
+      "best_feasible_objective": 308.5053499275281,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 1.066143611848395,
+      "no_improve": 11,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        5
+      ],
+      "iteration": 94,
+      "action": "worst+greedy",
+      "state": "4,0,0,1",
+      "removed": 5,
+      "candidate_objective": 307.7787189061065,
+      "current_objective": 307.7787189061065,
+      "best_objective": 307.7787189061065,
+      "best_feasible_objective": 307.7787189061065,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 1.0343654170144878,
+      "no_improve": 0,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": true,
+      "bundle": true,
+      "candidate": [
+        5,
+        7
+      ],
+      "iteration": 95,
+      "action": "random+drone_first",
+      "state": "4,0,0,1",
+      "removed": 13,
+      "candidate_objective": 349.4913986713906,
+      "current_objective": 307.7787189061065,
+      "best_objective": 307.7787189061065,
+      "best_feasible_objective": 307.7787189061065,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 1.003534424467101,
+      "no_improve": 1,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        6,
+        7
+      ],
+      "iteration": 96,
+      "action": "related+greedy",
+      "state": "4,0,0,1",
+      "removed": 5,
+      "candidate_objective": 378.80866253617467,
+      "current_objective": 307.7787189061065,
+      "best_objective": 307.7787189061065,
+      "best_feasible_objective": 307.7787189061065,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 0.9736224012566826,
+      "no_improve": 2,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        5,
+        5
+      ],
+      "iteration": 97,
+      "action": "related+greedy",
+      "state": "4,0,0,1",
+      "removed": 2,
+      "candidate_objective": 336.8678096215861,
+      "current_objective": 307.7787189061065,
+      "best_objective": 307.7787189061065,
+      "best_feasible_objective": 307.7787189061065,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 0.9446019559639982,
+      "no_improve": 3,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        5,
+        6
+      ],
+      "iteration": 98,
+      "action": "random+local_greedy",
+      "state": "4,0,0,1",
+      "removed": 6,
+      "candidate_objective": 351.09642152051583,
+      "current_objective": 307.7787189061065,
+      "best_objective": 307.7787189061065,
+      "best_feasible_objective": 307.7787189061065,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 0.9164465136169101,
+      "no_improve": 4,
+      "worse": true
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": false,
+      "bundle": false,
+      "candidate": [
+        4,
+        5
+      ],
+      "iteration": 99,
+      "action": "related+regret2",
+      "state": "4,0,0,1",
+      "removed": 2,
+      "candidate_objective": 307.4257070297971,
+      "current_objective": 307.4257070297971,
+      "best_objective": 307.4257070297971,
+      "best_feasible_objective": 307.4257070297971,
+      "candidate_feasible": true,
+      "accepted": true,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 0.889130291354806,
+      "no_improve": 0,
+      "worse": false
+    },
+    {
+      "before": [
+        4,
+        5
+      ],
+      "eligible": true,
+      "bundle": true,
+      "candidate": [
+        5,
+        6
+      ],
+      "iteration": 100,
+      "action": "random+drone_first",
+      "state": "4,0,0,1",
+      "removed": 6,
+      "candidate_objective": 342.40619860256777,
+      "current_objective": 307.4257070297971,
+      "best_objective": 307.4257070297971,
+      "best_feasible_objective": 307.4257070297971,
+      "candidate_feasible": true,
+      "accepted": false,
+      "reward": null,
+      "epsilon": null,
+      "temperature": 0.8626282748183889,
+      "no_improve": 1,
+      "worse": true
+    }
+  ],
+  "events": {
+    "local_fallback": 33,
+    "avoided_open": 28
+  },
+  "final_fleet": [
+    4,
+    5
+  ],
+  "final_routes": [
+    {
+      "type": "truck",
+      "id": 0,
+      "path": [
+        55,
+        8,
+        41,
+        39,
+        37,
+        18,
+        40,
+        20,
+        6,
+        12,
+        55
+      ]
+    },
+    {
+      "type": "truck",
+      "id": 3,
+      "path": [
+        3,
+        27,
+        45,
+        44,
+        42,
+        16,
+        15,
+        54,
+        5,
+        17,
+        22,
+        14,
+        3
+      ]
+    },
+    {
+      "type": "truck",
+      "id": 4,
+      "path": [
+        3,
+        28,
+        19,
+        33,
+        52,
+        7,
+        48,
+        26,
+        10,
+        3
+      ]
+    },
+    {
+      "type": "drone",
+      "id": 21,
+      "path": [
+        3,
+        13,
+        38,
+        36,
+        35,
+        31,
+        3
+      ],
+      "carrier": 4,
+      "launch_node": 3,
+      "recover_node": 3
+    },
+    {
+      "type": "truck",
+      "id": 8,
+      "path": [
+        4,
+        50,
+        25,
+        49,
+        46,
+        30,
+        4
+      ]
+    },
+    {
+      "type": "drone",
+      "id": 55,
+      "path": [
+        4,
+        43,
+        21,
+        51,
+        32,
+        9,
+        34,
+        53,
+        29,
+        4
+      ],
+      "carrier": 8,
+      "launch_node": 4,
+      "recover_node": 4
+    },
+    {
+      "type": "drone",
+      "id": 57,
+      "path": [
+        48,
+        23,
+        10
+      ],
+      "carrier": 4,
+      "launch_node": 48,
+      "recover_node": 10
+    },
+    {
+      "type": "drone",
+      "id": 59,
+      "path": [
+        8,
+        11,
+        39
+      ],
+      "carrier": 0,
+      "launch_node": 8,
+      "recover_node": 39
+    },
+    {
+      "type": "drone",
+      "id": 60,
+      "path": [
+        8,
+        24,
+        47,
+        39
+      ],
+      "carrier": 0,
+      "launch_node": 8,
+      "recover_node": 39
+    }
+  ],
+  "hub_limit": 3,
+  "hub_events": {
+    "blocked": 88
+  },
+  "variant": "V25",
+  "swaps": [
+    {
+      "round": 15,
+      "before": 309.9301940545673,
+      "ordinary": 310.1030214493147,
+      "ordinary_ok": true,
+      "from_map": {
+        "CT_1": 4,
+        "CT_2": 4,
+        "CT_3": 3,
+        "CT_4": 3,
+        "CT_5": 3,
+        "CT_6": 3,
+        "CT_7": 3,
+        "CT_8": 3,
+        "CT_9": 55,
+        "CT_10": 55
+      },
+      "tests": [
+        {
+          "box": "CT_5",
+          "src": 3,
+          "dst": 55,
+          "nodes": [
+            7,
+            19,
+            28,
+            31
+          ],
+          "feasible": [
+            {
+              "cost": 316.9981447492821,
+              "kind": "linked",
+              "affected": [
+                7,
+                19,
+                23,
+                28,
+                31,
+                38
+              ]
+            },
+            {
+              "cost": 321.4918633035172,
+              "kind": "compact",
+              "affected": [
+                7,
+                14,
+                17,
+                19,
+                23,
+                28,
+                31,
+                33,
+                38,
+                46,
+                48,
+                52
+              ]
+            }
+          ]
+        },
+        {
+          "box": "CT_8",
+          "src": 3,
+          "dst": 4,
+          "nodes": [
+            14,
+            23,
+            36,
+            54
+          ],
+          "feasible": [
+            {
+              "cost": 333.64162656105793,
+              "kind": "compact",
+              "affected": [
+                7,
+                10,
+                14,
+                17,
+                19,
+                22,
+                23,
+                31,
+                33,
+                36,
+                38,
+                46,
+                48,
+                52,
+                54
+              ]
+            }
+          ]
+        }
+      ],
+      "chosen": null,
+      "after": 309.9301940545673,
+      "cpu": 0.640625
+    },
+    {
+      "round": 30,
+      "before": 309.9301940545673,
+      "ordinary": 355.6741863957384,
+      "ordinary_ok": true,
+      "from_map": {
+        "CT_1": 4,
+        "CT_2": 4,
+        "CT_3": 3,
+        "CT_4": 3,
+        "CT_5": 3,
+        "CT_6": 3,
+        "CT_7": 3,
+        "CT_8": 3,
+        "CT_9": 55,
+        "CT_10": 55
+      },
+      "tests": [
+        {
+          "box": "CT_5",
+          "src": 3,
+          "dst": 4,
+          "nodes": [
+            7,
+            19,
+            28,
+            31
+          ],
+          "feasible": [
+            {
+              "cost": 316.87138588586396,
+              "kind": "linked",
+              "affected": [
+                7,
+                19,
+                23,
+                28,
+                31,
+                38
+              ]
+            },
+            {
+              "cost": 321.365104440099,
+              "kind": "compact",
+              "affected": [
+                7,
+                14,
+                17,
+                19,
+                23,
+                28,
+                31,
+                33,
+                38,
+                46,
+                48,
+                52
+              ]
+            }
+          ]
+        },
+        {
+          "box": "CT_3",
+          "src": 3,
+          "dst": 55,
+          "nodes": [
+            26,
+            48,
+            52
+          ],
+          "feasible": [
+            {
+              "cost": 314.96334560115315,
+              "kind": "linked",
+              "affected": [
+                10,
+                22,
+                26,
+                36,
+                48,
+                52
+              ]
+            },
+            {
+              "cost": 326.77974656835283,
+              "kind": "compact",
+              "affected": [
+                7,
+                10,
+                14,
+                17,
+                19,
+                22,
+                23,
+                26,
+                31,
+                33,
+                36,
+                38,
+                46,
+                48,
+                52
+              ]
+            }
+          ]
+        }
+      ],
+      "chosen": null,
+      "after": 309.9301940545673,
+      "cpu": 0.59375
+    },
+    {
+      "round": 45,
+      "before": 309.9301940545673,
+      "ordinary": 317.2421239051063,
+      "ordinary_ok": true,
+      "from_map": {
+        "CT_1": 4,
+        "CT_2": 4,
+        "CT_3": 3,
+        "CT_4": 3,
+        "CT_5": 3,
+        "CT_6": 3,
+        "CT_7": 3,
+        "CT_8": 3,
+        "CT_9": 55,
+        "CT_10": 55
+      },
+      "tests": [
+        {
+          "box": "CT_7",
+          "src": 3,
+          "dst": 55,
+          "nodes": [
+            15,
+            17,
+            45
+          ],
+          "feasible": []
+        },
+        {
+          "box": "CT_3",
+          "src": 3,
+          "dst": 4,
+          "nodes": [
+            26,
+            48,
+            52
+          ],
+          "feasible": [
+            {
+              "cost": 314.9680204240852,
+              "kind": "linked",
+              "affected": [
+                10,
+                22,
+                26,
+                36,
+                48,
+                52
+              ]
+            },
+            {
+              "cost": 326.7844213912848,
+              "kind": "compact",
+              "affected": [
+                7,
+                10,
+                14,
+                17,
+                19,
+                22,
+                23,
+                26,
+                31,
+                33,
+                36,
+                38,
+                46,
+                48,
+                52
+              ]
+            }
+          ]
+        }
+      ],
+      "chosen": null,
+      "after": 309.9301940545673,
+      "cpu": 0.578125
+    },
+    {
+      "round": 60,
+      "before": 309.6652562212858,
+      "ordinary": 351.6383937728316,
+      "ordinary_ok": true,
+      "from_map": {
+        "CT_1": 4,
+        "CT_2": 4,
+        "CT_3": 3,
+        "CT_4": 3,
+        "CT_5": 3,
+        "CT_6": 3,
+        "CT_7": 3,
+        "CT_8": 3,
+        "CT_9": 55,
+        "CT_10": 55
+      },
+      "tests": [
+        {
+          "box": "CT_7",
+          "src": 3,
+          "dst": 4,
+          "nodes": [
+            15,
+            17,
+            45
+          ],
+          "feasible": []
+        },
+        {
+          "box": "CT_2",
+          "src": 4,
+          "dst": 55,
+          "nodes": [
+            29,
+            30,
+            43
+          ],
+          "feasible": [
+            {
+              "cost": 352.64021414132975,
+              "kind": "linked",
+              "affected": [
+                9,
+                21,
+                29,
+                30,
+                32,
+                34,
+                43,
+                51,
+                53
+              ]
+            }
+          ]
+        }
+      ],
+      "chosen": null,
+      "after": 309.6652562212858,
+      "cpu": 0.390625
+    },
+    {
+      "round": 75,
+      "before": 308.6053206716165,
+      "ordinary": 308.8453129499535,
+      "ordinary_ok": true,
+      "from_map": {
+        "CT_1": 4,
+        "CT_2": 4,
+        "CT_3": 3,
+        "CT_4": 3,
+        "CT_5": 3,
+        "CT_6": 3,
+        "CT_7": 3,
+        "CT_8": 3,
+        "CT_9": 55,
+        "CT_10": 55
+      },
+      "tests": [
+        {
+          "box": "CT_8",
+          "src": 3,
+          "dst": 55,
+          "nodes": [
+            14,
+            23,
+            36,
+            54
+          ],
+          "feasible": [
+            {
+              "cost": 334.59804540523635,
+              "kind": "compact",
+              "affected": [
+                13,
+                14,
+                15,
+                16,
+                17,
+                19,
+                22,
+                23,
+                27,
+                31,
+                35,
+                36,
+                38,
+                42,
+                44,
+                45,
+                54
+              ]
+            }
+          ]
+        },
+        {
+          "box": "CT_6",
+          "src": 3,
+          "dst": 55,
+          "nodes": [
+            13,
+            42,
+            44
+          ],
+          "feasible": [
+            {
+              "cost": 352.70644656853,
+              "kind": "linked",
+              "affected": [
+                13,
+                31,
+                35,
+                36,
+                38,
+                42,
+                44
+              ]
+            },
+            {
+              "cost": 359.7848059912018,
+              "kind": "compact",
+              "affected": [
+                13,
+                14,
+                15,
+                17,
+                19,
+                22,
+                27,
+                31,
+                35,
+                36,
+                38,
+                42,
+                44,
+                45,
+                54
+              ]
+            }
+          ]
+        }
+      ],
+      "chosen": null,
+      "after": 308.6053206716165,
+      "cpu": 0.765625
+    },
+    {
+      "round": 90,
+      "before": 308.5053499275281,
+      "ordinary": 309.4961051285743,
+      "ordinary_ok": true,
+      "from_map": {
+        "CT_1": 4,
+        "CT_2": 4,
+        "CT_3": 3,
+        "CT_4": 3,
+        "CT_5": 3,
+        "CT_6": 3,
+        "CT_7": 3,
+        "CT_8": 3,
+        "CT_9": 55,
+        "CT_10": 55
+      },
+      "tests": [
+        {
+          "box": "CT_6",
+          "src": 3,
+          "dst": 4,
+          "nodes": [
+            13,
+            42,
+            44
+          ],
+          "feasible": [
+            {
+              "cost": 347.6281266215406,
+              "kind": "linked",
+              "affected": [
+                13,
+                31,
+                35,
+                36,
+                38,
+                42,
+                44
+              ]
+            },
+            {
+              "cost": 360.09270680505864,
+              "kind": "compact",
+              "affected": [
+                5,
+                13,
+                14,
+                15,
+                17,
+                22,
+                27,
+                31,
+                35,
+                36,
+                38,
+                42,
+                44,
+                45,
+                54
+              ]
+            }
+          ]
+        },
+        {
+          "box": "CT_4",
+          "src": 3,
+          "dst": 55,
+          "nodes": [
+            22,
+            33,
+            35
+          ],
+          "feasible": [
+            {
+              "cost": 345.674610094822,
+              "kind": "linked",
+              "affected": [
+                13,
+                22,
+                31,
+                33,
+                35,
+                36,
+                38
+              ]
+            },
+            {
+              "cost": 359.20183108807817,
+              "kind": "compact",
+              "affected": [
+                5,
+                13,
+                14,
+                15,
+                17,
+                22,
+                27,
+                31,
+                33,
+                35,
+                36,
+                38,
+                42,
+                44,
+                45,
+                54
+              ]
+            }
+          ]
+        }
+      ],
+      "chosen": null,
+      "after": 308.5053499275281,
+      "cpu": 0.71875
+    }
+  ],
+  "cpu": 22.4375,
+  "job": [
+    5,
+    14,
+    "V25"
+  ],
+  "sha": "853b1bd2e80bcfd6bc55b538e159050a0132414580f2126c21efda7bececc528"
+}
